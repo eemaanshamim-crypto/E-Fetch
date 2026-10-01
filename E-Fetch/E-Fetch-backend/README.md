@@ -5,7 +5,7 @@ FastAPI service with SQLite for **companies** and **chatbots** CRUD.
 ## Setup
 
 ```bash
-cd backend
+cd E-Fetch/E-Fetch-backend
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
