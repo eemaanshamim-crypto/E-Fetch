@@ -18,8 +18,9 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
     Base.metadata.create_all(bind=engine)
+    monkeypatch.setattr("app.database.SessionLocal", TestingSessionLocal)
 
     def override_get_db():
         db = TestingSessionLocal()

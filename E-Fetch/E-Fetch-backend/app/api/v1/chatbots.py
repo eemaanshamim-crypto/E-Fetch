@@ -1,10 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.crud import chatbot as crud_chatbot
 from app.crud import company as crud_company
 from app.database import get_db
 from app.schemas.chatbot import ChatbotCreate, ChatbotRead, ChatbotUpdate
+from app.schemas.ingest import IngestStatusRead, IngestTriggerResponse
+from app.services.ingest import run_ingest_background
 
 router = APIRouter(tags=["chatbots"])
 
@@ -15,12 +18,19 @@ router = APIRouter(tags=["chatbots"])
     status_code=status.HTTP_201_CREATED,
 )
 def create_chatbot_for_company(
-    company_id: str, body: ChatbotCreate, db: Session = Depends(get_db)
+    company_id: str,
+    body: ChatbotCreate,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
 ):
     company = crud_company.get_company(db, company_id)
     if company is None:
         raise HTTPException(status_code=404, detail="Company not found")
-    return crud_chatbot.create_chatbot(db, company_id, body)
+    chatbot = crud_chatbot.create_chatbot(db, company_id, body)
+    if settings.auto_ingest_on_create:
+        crud_chatbot.set_ingest_status(db, chatbot, "pending")
+        background_tasks.add_task(run_ingest_background, chatbot.id)
+    return chatbot
 
 
 @router.get("/companies/{company_id}/chatbots", response_model=list[ChatbotRead])
@@ -72,3 +82,40 @@ def delete_chatbot_endpoint(chatbot_id: str, db: Session = Depends(get_db)):
     if chatbot is None:
         raise HTTPException(status_code=404, detail="Chatbot not found")
     crud_chatbot.delete_chatbot(db, chatbot)
+
+
+@router.post(
+    "/chatbots/{chatbot_id}/ingest",
+    response_model=IngestTriggerResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def trigger_ingest_endpoint(
+    chatbot_id: str,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    chatbot = crud_chatbot.get_chatbot(db, chatbot_id)
+    if chatbot is None:
+        raise HTTPException(status_code=404, detail="Chatbot not found")
+    if chatbot.ingest_status == "running":
+        raise HTTPException(status_code=409, detail="Ingest already in progress")
+    crud_chatbot.set_ingest_status(db, chatbot, "pending")
+    background_tasks.add_task(run_ingest_background, chatbot_id)
+    return IngestTriggerResponse(chatbot_id=chatbot_id, status="pending")
+
+
+@router.get(
+    "/chatbots/{chatbot_id}/ingest/status",
+    response_model=IngestStatusRead,
+)
+def get_ingest_status_endpoint(chatbot_id: str, db: Session = Depends(get_db)):
+    chatbot = crud_chatbot.get_chatbot(db, chatbot_id)
+    if chatbot is None:
+        raise HTTPException(status_code=404, detail="Chatbot not found")
+    return IngestStatusRead(
+        chatbot_id=chatbot.id,
+        ingest_status=chatbot.ingest_status,
+        ingest_error=chatbot.ingest_error,
+        chunk_count=chatbot.chunk_count,
+        last_ingested_at=chatbot.last_ingested_at,
+    )

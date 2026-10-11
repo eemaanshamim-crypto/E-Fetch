@@ -38,6 +38,8 @@ def update_chatbot(db: Session, chatbot: Chatbot, data: ChatbotUpdate) -> Chatbo
         chatbot.name = data.name
     if data.website_url is not None:
         chatbot.website_url = str(data.website_url)
+        chatbot.ingest_status = "idle"
+        chatbot.ingest_error = None
     if data.business_type is not None:
         chatbot.business_type = data.business_type
     db.commit()
@@ -45,6 +47,22 @@ def update_chatbot(db: Session, chatbot: Chatbot, data: ChatbotUpdate) -> Chatbo
     return chatbot
 
 
+def set_ingest_status(db: Session, chatbot: Chatbot, status: str) -> Chatbot:
+    chatbot.ingest_status = status
+    if status == "pending":
+        chatbot.ingest_error = None
+    db.commit()
+    db.refresh(chatbot)
+    return chatbot
+
+
 def delete_chatbot(db: Session, chatbot: Chatbot) -> None:
+    from app.services.chroma_store import ChromaStore
+
+    chatbot_id = chatbot.id
+    try:
+        ChromaStore().delete_chatbot_collection(chatbot_id)
+    except Exception:
+        pass
     db.delete(chatbot)
     db.commit()

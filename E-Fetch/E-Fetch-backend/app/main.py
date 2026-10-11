@@ -1,4 +1,6 @@
+import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,13 +8,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.router import api_router
 from app.config import settings
 
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    chroma_path = Path(settings.chroma_persist_dir)
+    chroma_path.mkdir(parents=True, exist_ok=True)
+    logger.info("ChromaDB persist directory: %s", chroma_path.resolve())
     yield
 
 
-app = FastAPI(title="E-Fetch API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="E-Fetch API", version="0.2.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

@@ -41,5 +41,9 @@ class ChatbotRead(BaseModel):
     name: str
     website_url: str
     business_type: str
+    ingest_status: str
+    ingest_error: str | None
+    chunk_count: int
+    last_ingested_at: datetime | None
     created_at: datetime
     updated_at: datetime

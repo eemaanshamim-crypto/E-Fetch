@@ -8,6 +8,10 @@ venv/
 # SQLite
 *.db
 
+# ChromaDB
+chroma_data/
+**/chroma_data/
+
 # Environment
 .env
 

@@ -1,6 +1,6 @@
-# E-Fetch Backend (Phase 1)
+# E-Fetch Backend
 
-FastAPI service with SQLite for **companies** and **chatbots** CRUD.
+FastAPI service with SQLite for **companies** and **chatbots**, plus **website ingest** into ChromaDB (Phase 2).
 
 ## Setup
 
@@ -12,6 +12,8 @@ pip install -r requirements.txt
 cp .env.example .env        # optional overrides
 alembic upgrade head
 ```
+
+First ingest may download Chroma’s default embedding model (ONNX); allow a minute on cold start.
 
 ## Run
 
@@ -29,37 +31,37 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | `DATABASE_URL` | `sqlite:///./efetch.db` |
 | `API_V1_PREFIX` | `/api/v1` |
 | `CORS_ORIGINS` | comma-separated origins |
+| `CHROMA_PERSIST_DIR` | `./chroma_data` |
+| `EMBEDDING_PROVIDER` | `chromadb` (or `openai` + `OPENAI_API_KEY`) |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1000` / `150` |
+| `SCRAPE_TIMEOUT_SECONDS` | `15.0` |
+| `AUTO_INGEST_ON_CREATE` | `false` |
 
 ## API (v1)
 
 | Method | Path | Description |
 |--------|------|-------------|
 | POST | `/api/v1/companies` | Create company |
-| GET | `/api/v1/companies` | List companies (`skip`, `limit`) |
-| GET | `/api/v1/companies/{company_id}` | Get company |
-| PATCH | `/api/v1/companies/{company_id}` | Update company |
-| DELETE | `/api/v1/companies/{company_id}` | Delete company (cascades chatbots) |
+| GET | `/api/v1/companies` | List companies |
+| GET/PATCH/DELETE | `/api/v1/companies/{company_id}` | Company CRUD |
 | POST | `/api/v1/companies/{company_id}/chatbots` | Create chatbot |
 | GET | `/api/v1/companies/{company_id}/chatbots` | List chatbots for company |
-| GET | `/api/v1/chatbots` | List all chatbots (`company_id` filter optional) |
-| GET | `/api/v1/chatbots/{chatbot_id}` | Get chatbot |
-| PATCH | `/api/v1/chatbots/{chatbot_id}` | Update chatbot |
-| DELETE | `/api/v1/chatbots/{chatbot_id}` | Delete chatbot |
+| GET/PATCH/DELETE | `/api/v1/chatbots/{chatbot_id}` | Chatbot CRUD |
+| POST | `/api/v1/chatbots/{chatbot_id}/ingest` | Start scrape → chunk → embed (202) |
+| GET | `/api/v1/chatbots/{chatbot_id}/ingest/status` | Ingest status & chunk count |
 
-## Smoke test
+`ChatbotRead` includes `ingest_status` (`idle`, `pending`, `running`, `ready`, `failed`), `ingest_error`, `chunk_count`, `last_ingested_at`.
+
+## Ingest smoke test
 
 ```bash
-curl -s -X POST http://127.0.0.1:8742/api/v1/companies \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Acme Support"}'
-
-# Replace COMPANY_ID from the response:
-curl -s -X POST http://127.0.0.1:8742/api/v1/companies/COMPANY_ID/chatbots \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Acme Bot","website_url":"https://acme.example","business_type":"ecommerce"}'
-
-curl -s "http://127.0.0.1:8742/api/v1/companies/COMPANY_ID/chatbots"
+# Create company + chatbot, then replace CHATBOT_ID:
+curl -s -X POST http://127.0.0.1:8742/api/v1/chatbots/CHATBOT_ID/ingest
+curl -s http://127.0.0.1:8742/api/v1/chatbots/CHATBOT_ID/ingest/status
+# Poll until ingest_status is "ready" and chunk_count > 0
 ```
+
+Vectors are stored in one Chroma collection per chatbot: `efetch_bot_{chatbot_id}`.
 
 ## Tests
 
