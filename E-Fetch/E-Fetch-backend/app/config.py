@@ -19,6 +19,15 @@ class Settings(BaseSettings):
     chunk_overlap: int = 150
     auto_ingest_on_create: bool = False
 
+    llm_provider: str = "openai"
+    openai_chat_model: str = "gpt-4o-mini"
+    groq_api_key: str | None = None
+    groq_chat_model: str = "llama-3.3-70b-versatile"
+    rag_top_k: int = 4
+    rag_min_score: float | None = None
+    chat_max_tokens: int = 512
+    chat_temperature: float = 0.2
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @field_validator("cors_origins", mode="before")
