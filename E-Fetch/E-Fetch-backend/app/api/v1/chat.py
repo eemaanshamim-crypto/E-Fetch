@@ -7,7 +7,6 @@ from app.crud import chatbot as crud_chatbot
 from app.database import get_db
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.services.chat import answer_visitor_question
-from app.services.llm import llm_is_configured
 from app.services.exceptions import (
     ChatNotReadyError,
     LLMConfigurationError,
@@ -23,15 +22,10 @@ def chat_with_bot(
     body: ChatRequest,
     db: Session = Depends(get_db),
 ):
-    if not llm_is_configured():
-        detail = (
-            "Groq API key not configured"
-            if settings.llm_provider.lower() == "groq"
-            else "OpenAI API key not configured"
-        )
+    if not settings.openai_api_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=detail,
+            detail="OpenAI API key not configured",
         )
 
     chatbot = crud_chatbot.get_chatbot(db, chatbot_id)

@@ -36,11 +36,8 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1000` / `150` |
 | `SCRAPE_TIMEOUT_SECONDS` | `15.0` |
 | `AUTO_INGEST_ON_CREATE` | `false` |
-| `LLM_PROVIDER` | `openai` or `groq` |
-| `OPENAI_API_KEY` | required for chat when `LLM_PROVIDER=openai` |
+| `OPENAI_API_KEY` | required for **chat** |
 | `OPENAI_CHAT_MODEL` | `gpt-4o-mini` |
-| `GROQ_API_KEY` | required for chat when `LLM_PROVIDER=groq` |
-| `GROQ_CHAT_MODEL` | `llama-3.3-70b-versatile` |
 | `RAG_TOP_K` | `4` |
 | `CHAT_MAX_TOKENS` / `CHAT_TEMPERATURE` | `512` / `0.2` |
 
@@ -73,7 +70,7 @@ Vectors are stored in one Chroma collection per chatbot: `efetch_bot_{chatbot_id
 
 ## Chat smoke test (after ingest is `ready`)
 
-Set your LLM key in `.env` (`OPENAI_API_KEY` or `GROQ_API_KEY` + `LLM_PROVIDER=groq`), then:
+Set `OPENAI_API_KEY` in `.env`, then:
 
 ```bash
 curl -s -X POST "http://127.0.0.1:8742/api/v1/chatbots/CHATBOT_ID/chat" \
