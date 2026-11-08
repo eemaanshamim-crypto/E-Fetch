@@ -14,7 +14,7 @@ def test_generate_grounded_reply_calls_openai():
     mock_completion = MagicMock()
     mock_completion.choices = [MagicMock(message=MagicMock(content="  Here is the answer.  "))]
 
-    with patch("app.services.llm.OpenAI") as mock_openai_cls:
+    with patch("app.services.llm.base.OpenAI") as mock_openai_cls:
         mock_client = MagicMock()
         mock_client.chat.completions.create.return_value = mock_completion
         mock_openai_cls.return_value = mock_client
