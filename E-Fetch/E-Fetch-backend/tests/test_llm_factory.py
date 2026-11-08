@@ -43,7 +43,7 @@ def test_factory_unknown_provider(monkeypatch):
 
 def test_groq_provider_uses_groq_endpoint(monkeypatch):
     monkeypatch.setattr("app.config.settings.groq_api_key", "gsk_test")
-    monkeypatch.setattr("app.config.settings.groq_chat_model", "llama-3.3-70b-versatile")
+    monkeypatch.setattr("app.config.settings.groq_chat_model", "openai/gpt-oss-20b")
     with patch("app.services.llm.base.OpenAI") as mock_openai:
         GroqChatProvider()
         mock_openai.assert_called_once_with(

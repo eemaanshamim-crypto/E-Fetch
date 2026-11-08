@@ -61,7 +61,9 @@ def test_chat_happy_path(client, monkeypatch):
 
 
 def test_chat_503_without_api_key(client, monkeypatch):
+    monkeypatch.setattr("app.config.settings.llm_provider", "openai")
     monkeypatch.setattr("app.config.settings.openai_api_key", None)
+    monkeypatch.setattr("app.config.settings.groq_api_key", None)
     chatbot = _create_ready_chatbot(client)
     resp = client.post(
         f"/api/v1/chatbots/{chatbot['id']}/chat",
