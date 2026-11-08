@@ -1,6 +1,6 @@
 # E-Fetch Backend
 
-FastAPI service with SQLite for **companies** and **chatbots**, plus **website ingest** into ChromaDB (Phase 2).
+FastAPI service with SQLite for **companies** and **chatbots**, **website ingest** into ChromaDB (Phase 2), and **grounded RAG chat** via OpenAI (Phase 3).
 
 ## Setup
 
@@ -36,6 +36,10 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1000` / `150` |
 | `SCRAPE_TIMEOUT_SECONDS` | `15.0` |
 | `AUTO_INGEST_ON_CREATE` | `false` |
+| `OPENAI_API_KEY` | required for **chat** |
+| `OPENAI_CHAT_MODEL` | `gpt-4o-mini` |
+| `RAG_TOP_K` | `4` |
+| `CHAT_MAX_TOKENS` / `CHAT_TEMPERATURE` | `512` / `0.2` |
 
 ## API (v1)
 
@@ -49,6 +53,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | GET/PATCH/DELETE | `/api/v1/chatbots/{chatbot_id}` | Chatbot CRUD |
 | POST | `/api/v1/chatbots/{chatbot_id}/ingest` | Start scrape → chunk → embed (202) |
 | GET | `/api/v1/chatbots/{chatbot_id}/ingest/status` | Ingest status & chunk count |
+| POST | `/api/v1/chatbots/{chatbot_id}/chat` | RAG + LLM visitor Q&A (`reply`, `sources`) |
 
 `ChatbotRead` includes `ingest_status` (`idle`, `pending`, `running`, `ready`, `failed`), `ingest_error`, `chunk_count`, `last_ingested_at`.
 
@@ -62,6 +67,18 @@ curl -s http://127.0.0.1:8742/api/v1/chatbots/CHATBOT_ID/ingest/status
 ```
 
 Vectors are stored in one Chroma collection per chatbot: `efetch_bot_{chatbot_id}`.
+
+## Chat smoke test (after ingest is `ready`)
+
+Set `OPENAI_API_KEY` in `.env`, then:
+
+```bash
+curl -s -X POST "http://127.0.0.1:8742/api/v1/chatbots/CHATBOT_ID/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"message":"What is your return policy?"}'
+```
+
+Response: `{"reply":"...","sources":[{"chunk_index":0,"source_url":"...","snippet":"..."}]}`.
 
 ## Tests
 

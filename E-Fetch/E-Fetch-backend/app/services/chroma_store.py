@@ -5,6 +5,7 @@ from chromadb.api.models.Collection import Collection
 
 from app.config import settings
 from app.services.embeddings import get_embedding_function
+from app.services.exceptions import CollectionNotFoundError
 
 _chroma_client: chromadb.PersistentClient | None = None
 
@@ -65,3 +66,26 @@ class ChromaStore:
             return collection.count()
         except (ValueError, chromadb.errors.NotFoundError):
             return 0
+
+    def query(self, chatbot_id: str, query_text: str, n_results: int) -> dict:
+        name = collection_name(chatbot_id)
+        try:
+            collection = self._client.get_collection(
+                name=name,
+                embedding_function=self._embedding_fn,
+            )
+        except (ValueError, chromadb.errors.NotFoundError) as exc:
+            raise CollectionNotFoundError(
+                f"No vector collection for chatbot {chatbot_id}"
+            ) from exc
+
+        count = collection.count()
+        if count == 0:
+            return {"documents": [[]], "metadatas": [[]], "distances": [[]]}
+
+        n_results = min(n_results, count)
+        return collection.query(
+            query_texts=[query_text],
+            n_results=n_results,
+            include=["documents", "metadatas", "distances"],
+        )
