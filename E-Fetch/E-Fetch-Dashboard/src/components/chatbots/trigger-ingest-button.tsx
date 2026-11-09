@@ -38,7 +38,6 @@ export function TriggerIngestButton({
       type="button"
       size="sm"
       variant="outline"
-      className="border-cyan-200 bg-cyan-50/50 text-cyan-900 hover:bg-cyan-100/80"
       disabled={disabled || busy}
       onClick={() => void run()}
     >

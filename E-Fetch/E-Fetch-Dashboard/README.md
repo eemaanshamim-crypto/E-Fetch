@@ -27,6 +27,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 If the browser blocks requests, ensure backend `CORS_ORIGINS` includes `http://localhost:3000` (default in backend config).
 
+## Theme
+
+UI tokens follow the [Zenith Dashboard](https://zenith-shadcn.dashboardpack.com/dashboard) shadcn template style: achromatic surfaces, dark sidebar in light mode, teal primary, and light/dark toggle in the header.
+
 ## Features
 
 - **Companies** — list, create, rename, set active filter for chatbots

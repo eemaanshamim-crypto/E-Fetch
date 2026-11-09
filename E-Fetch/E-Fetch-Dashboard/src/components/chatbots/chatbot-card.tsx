@@ -49,7 +49,7 @@ export function ChatbotCard({
 
   return (
     <>
-      <DashboardCard accent="teal">
+      <DashboardCard>
       <Card className="border-0 bg-transparent shadow-none">
         <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0 pb-2">
           <div className="min-w-0">
@@ -65,7 +65,7 @@ export function ChatbotCard({
             href={chatbot.website_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-cyan-600 hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
           >
             {chatbot.website_url}
             <ExternalLink className="size-3.5" />

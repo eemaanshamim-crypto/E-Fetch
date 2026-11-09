@@ -1,19 +1,23 @@
 "use client";
 
 import { ApiHealthIndicator } from "@/components/layout/api-health-indicator";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function HeaderBar({ title }: { title: string }) {
   return (
-    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-indigo-200/60 bg-white/75 px-6 shadow-sm backdrop-blur-md md:px-8">
+    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 px-6 backdrop-blur supports-backdrop-filter:bg-background/80 md:px-8">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-indigo-500/90">
-          Control center
-        </p>
-        <h1 className="bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-xl font-bold tracking-tight text-transparent">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
           {title}
         </h1>
+        <p className="text-sm text-muted-foreground">
+          Welcome back. Here&apos;s your E-Fetch workspace.
+        </p>
       </div>
-      <ApiHealthIndicator />
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <ApiHealthIndicator />
+      </div>
     </header>
   );
 }
