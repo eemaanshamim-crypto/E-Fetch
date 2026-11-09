@@ -5,6 +5,7 @@ import { Copy, Filter, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
 import { CreateCompanyDialog } from "@/components/companies/create-company-dialog";
+import { DashboardCard } from "@/components/shared/dashboard-card";
 import { ErrorAlert } from "@/components/shared/error-alert";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -81,9 +82,10 @@ export function CompanyList() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
-          Manage tenant companies. Use a company filter on the Chatbots page.
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="page-intro flex-1">
+          Manage tenant companies, set an active filter, and launch chatbots from
+          the Chatbots view.
         </p>
         <CreateCompanyDialog onCreated={() => void refetch()} />
       </div>
@@ -103,13 +105,20 @@ export function CompanyList() {
           action={<CreateCompanyDialog onCreated={() => void refetch()} />}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {companies.map((company) => {
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {companies.map((company, index) => {
             const isFilter = selectedCompanyId === company.id;
+            const accents = ["indigo", "teal", "violet"] as const;
+            const accent = accents[index % accents.length];
             return (
-              <Card key={company.id} className={isFilter ? "ring-2 ring-primary" : ""}>
+              <DashboardCard
+                key={company.id}
+                accent={accent}
+                className={isFilter ? "ring-2 ring-cyan-400/80 ring-offset-2" : ""}
+              >
+              <Card className="border-0 bg-transparent shadow-none">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-base">{company.name}</CardTitle>
+                  <CardTitle className="text-base text-slate-900">{company.name}</CardTitle>
                   <CardDescription className="font-mono text-xs">
                     {company.id}
                   </CardDescription>
@@ -151,6 +160,7 @@ export function CompanyList() {
                   </div>
                 </CardContent>
               </Card>
+              </DashboardCard>
             );
           })}
         </div>

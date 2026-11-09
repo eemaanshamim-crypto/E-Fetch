@@ -6,6 +6,7 @@ import { ExternalLink, MessageSquare, Pencil } from "lucide-react";
 import { ChatbotFormDialog } from "@/components/chatbots/chatbot-form-dialog";
 import { IngestStatusBadge } from "@/components/chatbots/ingest-status-badge";
 import { TriggerIngestButton } from "@/components/chatbots/trigger-ingest-button";
+import { DashboardCard } from "@/components/shared/dashboard-card";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -48,7 +49,8 @@ export function ChatbotCard({
 
   return (
     <>
-      <Card>
+      <DashboardCard accent="teal">
+      <Card className="border-0 bg-transparent shadow-none">
         <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0 pb-2">
           <div className="min-w-0">
             <CardTitle className="truncate text-base">{chatbot.name}</CardTitle>
@@ -63,7 +65,7 @@ export function ChatbotCard({
             href={chatbot.website_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-primary hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-cyan-600 hover:underline"
           >
             {chatbot.website_url}
             <ExternalLink className="size-3.5" />
@@ -108,6 +110,7 @@ export function ChatbotCard({
           </div>
         </CardContent>
       </Card>
+      </DashboardCard>
 
       <ChatbotFormDialog
         mode="edit"

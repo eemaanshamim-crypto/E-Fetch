@@ -54,7 +54,7 @@ export function ChatbotGrid() {
             setSelectedCompanyId(v === ALL ? null : v)
           }
         >
-          <SelectTrigger className="w-full sm:w-64">
+          <SelectTrigger className="w-full border-indigo-200/80 bg-white/90 shadow-sm sm:w-64">
             <span className="line-clamp-1 text-left">{filterLabel}</span>
           </SelectTrigger>
           <SelectContent>
@@ -80,7 +80,7 @@ export function ChatbotGrid() {
       </div>
 
       {!selectedCompanyId ? (
-        <p className="text-sm text-muted-foreground">
+        <p className="page-intro">
           Tip: choose a company in the filter to create chatbots. &quot;All
           companies&quot; still lists every bot.
         </p>
