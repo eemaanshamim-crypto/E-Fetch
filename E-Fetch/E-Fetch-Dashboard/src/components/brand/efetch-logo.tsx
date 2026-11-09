@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
+/** Official square mark — keep in sync with `public/efetch-logo.png` and `public/logo.png`. */
 const LOGO_SRC = "/efetch-logo.png";
 
-/** Dog mark cropped from the official square asset (icon is in the upper portion). */
 export function EFetchLogoMark({
   className,
   size = 40,
@@ -15,7 +15,7 @@ export function EFetchLogoMark({
   return (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-xl bg-[#f6f6f2] shadow-md shadow-black/20 ring-1 ring-white/10",
+        "relative shrink-0 overflow-hidden rounded-xl bg-white shadow-lg shadow-black/25 ring-1 ring-white/20",
         className,
       )}
       style={{ width: size, height: size }}
@@ -23,16 +23,15 @@ export function EFetchLogoMark({
       <Image
         src={LOGO_SRC}
         alt="E-Fetch"
-        width={640}
-        height={640}
-        className="absolute left-1/2 top-0 h-[175%] w-[175%] max-w-none -translate-x-1/2 object-cover object-[50%_12%]"
+        width={512}
+        height={512}
+        className="size-full object-cover"
         priority
       />
     </div>
   );
 }
 
-/** Full logo with wordmark — for marketing-style empty states. */
 export function EFetchLogoFull({
   className,
   width = 160,
@@ -44,18 +43,17 @@ export function EFetchLogoFull({
     <Image
       src={LOGO_SRC}
       alt="E-Fetch"
-      width={640}
-      height={640}
-      className={cn("h-auto opacity-90", className)}
+      width={512}
+      height={512}
+      className={cn("h-auto", className)}
       style={{ width }}
     />
   );
 }
 
-/** Low-contrast logo for empty states and secondary surfaces. */
 export function EFetchLogoSubtle({
   className,
-  width = 120,
+  width = 112,
 }: {
   className?: string;
   width?: number;
@@ -64,13 +62,10 @@ export function EFetchLogoSubtle({
     <Image
       src={LOGO_SRC}
       alt=""
-      width={640}
-      height={640}
+      width={512}
+      height={512}
       aria-hidden
-      className={cn(
-        "h-auto opacity-35 saturate-50 dark:opacity-25",
-        className,
-      )}
+      className={cn("h-auto opacity-40", className)}
       style={{ width }}
     />
   );

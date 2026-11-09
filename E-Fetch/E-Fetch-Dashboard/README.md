@@ -22,10 +22,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | File | Purpose |
 |------|---------|
-| [`public/efetch-logo.png`](public/efetch-logo.png) | Official square logo (UI via `EFetchLogo*` components) |
-| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router) |
+| [`public/efetch-logo.png`](public/efetch-logo.png) | Official square logo (primary path for `EFetchLogo*` components) |
+| [`public/logo.png`](public/logo.png) | Same asset (alias for docs / external links) |
+| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router auto-detects this file) |
 
-Replace both files with an updated export from design; keep a transparent PNG if you remove the built-in crop for the sidebar mark.
+To update branding: replace `public/efetch-logo.png` and copy the same file to `src/app/icon.png` (square, ≥256×256 recommended).
 
 ## Environment
 
