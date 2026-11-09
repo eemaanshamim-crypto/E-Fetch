@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, Building2 } from "lucide-react";
+import { Bot, Building2, LayoutDashboard } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 const links = [
+  { href: "/", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/companies", label: "Companies", icon: Building2 },
   { href: "/chatbots", label: "Chatbots", icon: Bot },
 ];
@@ -19,8 +20,10 @@ export function SidebarNav() {
       <p className="px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
         Navigation
       </p>
-      {links.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href || pathname.startsWith(`${href}/`);
+      {links.map(({ href, label, icon: Icon, exact }) => {
+        const active = exact
+          ? pathname === href
+          : pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link
             key={href}

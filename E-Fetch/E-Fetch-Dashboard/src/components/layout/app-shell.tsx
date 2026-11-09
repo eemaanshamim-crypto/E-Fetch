@@ -7,9 +7,11 @@ import { SidebarNav } from "@/components/layout/sidebar-nav";
 export function AppShell({
   title,
   children,
+  variant = "default",
 }: {
   title: string;
   children: React.ReactNode;
+  variant?: "default" | "overview";
 }) {
   return (
     <div className="flex min-h-screen w-full">
@@ -35,8 +37,16 @@ export function AppShell({
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col dashboard-surface">
-        <HeaderBar title={title} />
-        <main className="flex-1 overflow-auto p-6 md:p-8">{children}</main>
+        {variant === "default" ? <HeaderBar title={title} /> : null}
+        <main
+          className={
+            variant === "overview"
+              ? "flex-1 overflow-auto p-0"
+              : "flex-1 overflow-auto p-6 md:p-8"
+          }
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

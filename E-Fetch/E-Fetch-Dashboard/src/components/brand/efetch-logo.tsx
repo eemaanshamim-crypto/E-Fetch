@@ -8,13 +8,19 @@ export const EFETCH_LOGO_SRC = "/efetch-logo.png";
 export function EFetchLogoMark({
   className,
   size = 40,
+  halo = false,
 }: {
   className?: string;
   size?: number;
+  halo?: boolean;
 }) {
-  return (
+  const inner = (
     <div
-      className={cn("relative shrink-0", className)}
+      className={cn(
+        "relative shrink-0 overflow-hidden rounded-2xl bg-white",
+        halo ? "rounded-[22%]" : "",
+        className,
+      )}
       style={{ width: size, height: size }}
     >
       <Image
@@ -25,6 +31,17 @@ export function EFetchLogoMark({
         className="size-full object-contain"
         priority
       />
+    </div>
+  );
+
+  if (!halo) return inner;
+
+  return (
+    <div
+      className="logo-halo-ring shrink-0 rounded-[26%] p-[3px]"
+      style={{ width: size + 6, height: size + 6 }}
+    >
+      {inner}
     </div>
   );
 }

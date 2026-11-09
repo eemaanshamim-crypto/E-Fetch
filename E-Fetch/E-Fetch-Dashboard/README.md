@@ -39,6 +39,7 @@ If the browser blocks requests, ensure backend `CORS_ORIGINS` includes `http://l
 
 ## Features
 
+- **Overview** (`/`) — pastel iridescent Zenith grid: mascot halo header, KPI sparklines, query/token charts, tenant donut, pipeline goals, tenant table, and activity timeline (backed by `GET /api/v1/analytics/overview` when the backend is migrated)
 - **Companies** — list, create, rename, set active filter for chatbots
 - **Chatbots** — filtered list, create/edit, ingest trigger, live status polling
 - **Test chat** — sheet UI calling `POST /api/v1/chatbots/{id}/chat` with source citations

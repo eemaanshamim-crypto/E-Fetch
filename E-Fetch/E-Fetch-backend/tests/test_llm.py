@@ -13,6 +13,9 @@ def test_build_user_message_includes_context_markers():
 def test_generate_grounded_reply_calls_openai():
     mock_completion = MagicMock()
     mock_completion.choices = [MagicMock(message=MagicMock(content="  Here is the answer.  "))]
+    mock_completion.usage = MagicMock(
+        total_tokens=42, prompt_tokens=30, completion_tokens=12
+    )
 
     with patch("app.services.llm.base.OpenAI") as mock_openai_cls:
         mock_client = MagicMock()
@@ -20,14 +23,15 @@ def test_generate_grounded_reply_calls_openai():
         mock_openai_cls.return_value = mock_client
 
         client = OpenAIChatClient(api_key="test-key")
-        reply = client.generate_grounded_reply(
+        result = client.generate_grounded_reply(
             business_type="ecommerce",
             chatbot_name="Shop Bot",
             user_message="Returns?",
             context="[1] (source: u)\n30 day returns",
         )
 
-    assert reply == "Here is the answer."
+    assert result.reply == "Here is the answer."
+    assert result.usage.total_tokens == 42
     call_kwargs = mock_client.chat.completions.create.call_args.kwargs
     system = call_kwargs["messages"][0]["content"]
     user = call_kwargs["messages"][1]["content"]

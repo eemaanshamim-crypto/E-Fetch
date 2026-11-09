@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import { DashboardHome } from "@/components/dashboard/dashboard-home";
+import { AppShell } from "@/components/layout/app-shell";
 
-export default function Home() {
-  redirect("/companies");
+export default function HomePage() {
+  return (
+    <AppShell title="Dashboard" variant="overview">
+      <DashboardHome />
+    </AppShell>
+  );
 }

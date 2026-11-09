@@ -56,7 +56,8 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | GET/PATCH/DELETE | `/api/v1/chatbots/{chatbot_id}` | Chatbot CRUD |
 | POST | `/api/v1/chatbots/{chatbot_id}/ingest` | Start scrape → chunk → embed (202) |
 | GET | `/api/v1/chatbots/{chatbot_id}/ingest/status` | Ingest status & chunk count |
-| POST | `/api/v1/chatbots/{chatbot_id}/chat` | RAG + LLM visitor Q&A (`reply`, `sources`) |
+| POST | `/api/v1/chatbots/{chatbot_id}/chat` | RAG + LLM visitor Q&A (`reply`, `sources`); successful calls are logged to `chat_request_logs` |
+| GET | `/api/v1/analytics/overview` | Dashboard aggregates: totals, 30-day series, queries by company, pipeline metrics, recent activity |
 
 `ChatbotRead` includes `ingest_status` (`idle`, `pending`, `running`, `ready`, `failed`), `ingest_error`, `chunk_count`, `last_ingested_at`.
 

@@ -38,10 +38,18 @@ function resetForm(
 
 export function CreateCompanyDialog({
   onCreated,
+  open: controlledOpen,
+  onOpenChange,
+  showTrigger = true,
 }: {
   onCreated: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  showTrigger?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = onOpenChange ?? setInternalOpen;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -75,9 +83,11 @@ export function CreateCompanyDialog({
 
   return (
     <>
-      <Button type="button" onClick={() => setOpen(true)}>
-        New company
-      </Button>
+      {showTrigger ? (
+        <Button type="button" onClick={() => setOpen(true)}>
+          New company
+        </Button>
+      ) : null}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
