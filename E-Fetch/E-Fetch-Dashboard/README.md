@@ -22,11 +22,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | File | Purpose |
 |------|---------|
-| [`public/efetch-logo.png`](public/efetch-logo.png) | UI logo (`EFetchLogoMark` / `EFetchLogoSubtle`) |
-| [`public/logo.png`](public/logo.png) | Same asset (alias) |
+| [`src/assets/efetch-logo.png`](src/assets/efetch-logo.png) | **Source of truth** — circular mascot with pastel halo |
+| [`public/efetch-logo.png`](public/efetch-logo.png) | Served to Next.js `Image` (`/efetch-logo.png`) |
+| [`public/logo.png`](public/logo.png) | Alias for static hosting |
 | [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon |
 
-Replace all three together when updating the mark. Components: [`src/components/brand/efetch-logo.tsx`](src/components/brand/efetch-logo.tsx).
+When updating the mark, replace `src/assets/efetch-logo.png` first, then copy to `public/efetch-logo.png`, `public/logo.png`, and `src/app/icon.png`. Components: [`src/components/brand/efetch-logo.tsx`](src/components/brand/efetch-logo.tsx), [`src/components/shared/logo-avatar.tsx`](src/components/shared/logo-avatar.tsx), [`src/components/layout/sidebar-header.tsx`](src/components/layout/sidebar-header.tsx).
 
 ## Environment
 
