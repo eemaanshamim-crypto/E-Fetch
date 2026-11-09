@@ -151,11 +151,14 @@
 @layer utilities {
   .type-page-title {
     font-family: var(--font-heading);
-    @apply text-xl font-semibold tracking-tight text-slate-900;
+    @apply text-2xl font-bold tracking-tight text-slate-900;
   }
   .type-card-title {
     font-family: var(--font-heading);
-    @apply text-lg font-semibold tracking-tight text-slate-900;
+    @apply text-lg font-semibold text-slate-900;
+  }
+  .type-body {
+    @apply text-sm font-normal text-slate-500;
   }
   .type-label {
     @apply text-xs font-medium uppercase tracking-wider text-slate-500;
@@ -266,5 +269,21 @@
 
   .nav-link-inactive {
     @apply font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900;
+  }
+
+  .saas-card {
+    @apply rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow duration-200;
+  }
+
+  .saas-card:hover {
+    @apply shadow-md;
+  }
+
+  .saas-toolbar {
+    @apply flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .saas-page-intro {
+    @apply text-sm font-normal leading-relaxed text-slate-500;
   }
 }

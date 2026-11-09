@@ -84,7 +84,11 @@ export function CreateCompanyDialog({
   return (
     <>
       {showTrigger ? (
-        <Button type="button" onClick={() => setOpen(true)}>
+        <Button
+          type="button"
+          className="rounded-xl px-4"
+          onClick={() => setOpen(true)}
+        >
           New company
         </Button>
       ) : null}

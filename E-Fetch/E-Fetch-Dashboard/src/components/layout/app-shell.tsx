@@ -18,12 +18,12 @@ export function AppShell({
     <div className="flex min-h-screen w-full font-sans">
       <aside className="sidebar-shell relative hidden w-60 shrink-0 md:flex">
         <div className="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
-          <EFetchLogoMark size={36} halo />
-          <div className="min-w-0 leading-tight">
-            <p className="type-label text-[10px] text-slate-400">E-Fetch</p>
-            <p className="text-sm font-semibold tracking-tight text-slate-900">
-              Dashboard
-            </p>
+          <EFetchLogoMark size={40} halo />
+          <div className="flex min-w-0 flex-col justify-center">
+            <span className="text-sm font-semibold tracking-tight text-slate-900">
+              E-Fetch
+            </span>
+            <span className="text-xs font-normal text-slate-500">Dashboard</span>
           </div>
         </div>
         <SidebarNav />

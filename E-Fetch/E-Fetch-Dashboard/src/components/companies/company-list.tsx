@@ -5,17 +5,9 @@ import { Copy, Filter, Mail, MapPin, Pencil, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 import { CreateCompanyDialog } from "@/components/companies/create-company-dialog";
-import { DashboardCard } from "@/components/shared/dashboard-card";
 import { ErrorAlert } from "@/components/shared/error-alert";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -32,6 +24,7 @@ import { updateCompany } from "@/lib/api/companies";
 import { ApiError } from "@/lib/api-client";
 import type { Company } from "@/lib/types";
 import { useCompanies } from "@/hooks/use-companies";
+import { cn } from "@/lib/utils";
 
 function formatDate(iso: string) {
   try {
@@ -56,18 +49,20 @@ function hasContact(company: Company) {
 function CompanyContactBlock({ company }: { company: Company }) {
   if (!hasContact(company)) {
     return (
-      <p className="text-xs text-slate-500 italic">No contact info on file</p>
+      <p className="text-sm font-normal italic text-slate-500">
+        No contact info on file
+      </p>
     );
   }
 
   return (
-    <ul className="space-y-1.5 text-xs text-slate-600">
+    <ul className="space-y-1.5 text-sm text-slate-600">
       {company.email ? (
         <li className="flex items-start gap-2">
           <Mail className="mt-0.5 size-3.5 shrink-0 text-indigo-500" />
           <a
             href={`mailto:${company.email}`}
-            className="font-medium text-indigo-600 hover:text-cyan-600 hover:underline"
+            className="font-medium text-indigo-600 hover:text-indigo-500 hover:underline"
           >
             {company.email}
           </a>
@@ -138,9 +133,9 @@ export function CompanyList() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="page-intro flex-1">
+    <div className="mx-auto max-w-7xl space-y-6 font-sans">
+      <div className="saas-toolbar">
+        <p className="saas-page-intro max-w-xl">
           Manage tenant companies, set an active filter, and launch chatbots from
           the Chatbots view.
         </p>
@@ -150,9 +145,9 @@ export function CompanyList() {
       {error ? <ErrorAlert message={error} /> : null}
 
       {loading ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {[1, 2].map((n) => (
-            <Skeleton key={n} className="h-36 w-full rounded-xl" />
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <Skeleton key={n} className="h-52 w-full rounded-2xl" />
           ))}
         </div>
       ) : companies.length === 0 ? (
@@ -162,102 +157,95 @@ export function CompanyList() {
           action={<CreateCompanyDialog onCreated={() => void refetch()} />}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {companies.map((company, index) => {
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {companies.map((company) => {
             const isFilter = selectedCompanyId === company.id;
-            const accents = ["indigo", "teal", "violet"] as const;
-            const accent = accents[index % accents.length];
             return (
-              <DashboardCard
+              <article
                 key={company.id}
-                accent={accent}
-                className={isFilter ? "ring-2 ring-cyan-400/80 ring-offset-2" : ""}
+                className={cn(
+                  "saas-card",
+                  isFilter && "ring-2 ring-indigo-200 ring-offset-2",
+                )}
               >
-                <Card className="border-0 bg-transparent shadow-none">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base text-slate-900">
-                      {company.name}
-                    </CardTitle>
-                    <CardDescription className="font-mono text-xs">
-                      {company.id}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-3 text-sm">
-                    <p className="text-muted-foreground">
-                      Created {formatDate(company.created_at)}
-                    </p>
-                    <CompanyContactBlock company={company} />
-                    <div className="flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => void copyId(company.id)}
-                      >
-                        <Copy className="size-3.5" />
-                        Copy ID
-                      </Button>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => openEdit(company)}
-                      >
-                        <Pencil className="size-3.5" />
-                        Edit
-                      </Button>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={isFilter ? "default" : "secondary"}
-                        onClick={() =>
-                          setSelectedCompanyId(isFilter ? null : company.id)
-                        }
-                      >
-                        <Filter className="size-3.5" />
-                        {isFilter ? "Clear filter" : "Filter chatbots"}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </DashboardCard>
+                <h2 className="type-card-title">{company.name}</h2>
+                <p className="type-body mt-1 truncate font-mono text-xs text-slate-400">
+                  {company.id}
+                </p>
+                <p className="type-body mt-3">
+                  Created {formatDate(company.created_at)}
+                </p>
+                <div className="mt-3">
+                  <CompanyContactBlock company={company} />
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="rounded-xl border-slate-200 bg-white hover:bg-slate-50"
+                    onClick={() => void copyId(company.id)}
+                  >
+                    <Copy className="size-3.5" />
+                    Copy ID
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="rounded-xl border-slate-200 bg-white hover:bg-slate-50"
+                    onClick={() => openEdit(company)}
+                  >
+                    <Pencil className="size-3.5" />
+                    Edit
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={isFilter ? "default" : "secondary"}
+                    className="rounded-xl"
+                    onClick={() =>
+                      setSelectedCompanyId(isFilter ? null : company.id)
+                    }
+                  >
+                    <Filter className="size-3.5" />
+                    {isFilter ? "Clear filter" : "Filter chatbots"}
+                  </Button>
+                </div>
+              </article>
             );
           })}
         </div>
       )}
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="font-sans sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Edit company</DialogTitle>
+            <DialogTitle className="type-card-title text-lg">
+              Edit company
+            </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="edit-company-name">Name *</Label>
-              <Input
-                id="edit-company-name"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit-company-email">Email</Label>
-              <Input
-                id="edit-company-email"
-                type="email"
-                value={editEmail}
-                onChange={(e) => setEditEmail(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit-company-phone">Phone</Label>
-              <Input
-                id="edit-company-phone"
-                type="tel"
-                value={editPhone}
-                onChange={(e) => setEditPhone(e.target.value)}
-              />
-            </div>
+            <EditField
+              id="edit-company-name"
+              label="Name *"
+              value={editName}
+              onChange={setEditName}
+            />
+            <EditField
+              id="edit-company-email"
+              label="Email"
+              type="email"
+              value={editEmail}
+              onChange={setEditEmail}
+            />
+            <EditField
+              id="edit-company-phone"
+              label="Phone"
+              type="tel"
+              value={editPhone}
+              onChange={setEditPhone}
+            />
             <div className="space-y-2">
               <Label htmlFor="edit-company-address">Address</Label>
               <Textarea
@@ -269,15 +257,45 @@ export function CompanyList() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditing(null)}>
+            <Button variant="outline" className="rounded-xl" onClick={() => setEditing(null)}>
               Cancel
             </Button>
-            <Button disabled={saving} onClick={() => void saveEdit()}>
+            <Button
+              disabled={saving}
+              className="rounded-xl"
+              onClick={() => void saveEdit()}
+            >
               {saving ? "Saving…" : "Save"}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function EditField({
+  id,
+  label,
+  value,
+  onChange,
+  type = "text",
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
     </div>
   );
 }

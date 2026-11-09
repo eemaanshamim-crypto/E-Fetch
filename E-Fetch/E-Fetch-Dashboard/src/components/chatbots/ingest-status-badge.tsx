@@ -20,7 +20,7 @@ export function IngestStatusBadge({ status }: { status: IngestStatus }) {
     <Badge
       variant="outline"
       className={cn(
-        "capitalize font-semibold tracking-wide",
+        "rounded-lg font-sans text-xs font-medium capitalize tracking-wide",
         styles[status],
       )}
     >

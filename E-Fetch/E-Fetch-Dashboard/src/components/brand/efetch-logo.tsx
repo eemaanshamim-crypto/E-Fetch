@@ -17,8 +17,7 @@ export function EFetchLogoMark({
   const inner = (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-2xl bg-white",
-        halo ? "rounded-[22%]" : "",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm",
         className,
       )}
       style={{ width: size, height: size }}
@@ -28,7 +27,7 @@ export function EFetchLogoMark({
         alt="E-Fetch"
         width={1024}
         height={1024}
-        className="size-full object-contain"
+        className="size-[86%] object-contain"
         priority
       />
     </div>
@@ -38,8 +37,8 @@ export function EFetchLogoMark({
 
   return (
     <div
-      className="logo-halo-ring shrink-0 rounded-[26%] p-[3px]"
-      style={{ width: size + 6, height: size + 6 }}
+      className="logo-halo-ring flex shrink-0 items-center justify-center rounded-full p-[2px]"
+      style={{ width: size + 4, height: size + 4 }}
     >
       {inner}
     </div>

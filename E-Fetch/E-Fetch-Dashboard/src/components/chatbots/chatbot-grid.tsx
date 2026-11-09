@@ -46,16 +46,18 @@ export function ChatbotGrid() {
         "Company filter");
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto max-w-7xl space-y-6 font-sans">
+      <div className="saas-toolbar">
         <Select
           value={filterValue}
           onValueChange={(v) =>
             setSelectedCompanyId(v === ALL ? null : v)
           }
         >
-          <SelectTrigger className="w-full border-indigo-200/80 bg-white/90 shadow-sm sm:w-64">
-            <span className="line-clamp-1 text-left">{filterLabel}</span>
+          <SelectTrigger className="h-10 w-full rounded-xl border-slate-200 bg-white font-sans text-sm shadow-sm sm:w-72">
+            <span className="line-clamp-1 text-left font-medium text-slate-800">
+              {filterLabel}
+            </span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>All companies</SelectItem>
@@ -67,6 +69,7 @@ export function ChatbotGrid() {
           </SelectContent>
         </Select>
         <Button
+          className="rounded-xl px-4"
           onClick={() => setCreateOpen(true)}
           disabled={!selectedCompanyId}
           title={
@@ -80,8 +83,8 @@ export function ChatbotGrid() {
       </div>
 
       {!selectedCompanyId ? (
-        <p className="page-intro">
-          Tip: choose a company in the filter to create chatbots. &quot;All
+        <p className="saas-page-intro rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-3">
+          Choose a company in the filter to create chatbots. &quot;All
           companies&quot; still lists every bot.
         </p>
       ) : null}
@@ -91,7 +94,7 @@ export function ChatbotGrid() {
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3].map((n) => (
-            <Skeleton key={n} className="h-56 w-full rounded-xl" />
+            <Skeleton key={n} className="h-60 w-full rounded-2xl" />
           ))}
         </div>
       ) : chatbots.length === 0 ? (
@@ -104,7 +107,9 @@ export function ChatbotGrid() {
           }
           action={
             selectedCompanyId ? (
-              <Button onClick={() => setCreateOpen(true)}>New chatbot</Button>
+              <Button className="rounded-xl" onClick={() => setCreateOpen(true)}>
+                New chatbot
+              </Button>
             ) : undefined
           }
         />
