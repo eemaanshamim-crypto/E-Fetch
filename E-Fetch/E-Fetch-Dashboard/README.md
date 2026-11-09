@@ -18,13 +18,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Brand assets
-
-| File | Purpose |
-|------|---------|
-| [`public/efetch-logo.png`](public/efetch-logo.png) | Official dog mark used in the UI (`logo.png` is a duplicate) |
-| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router) |
-
 ## Brand assets
 
 | File | Purpose |
