@@ -5,27 +5,6 @@ import { cn } from "@/lib/utils";
 /** Official mark: `public/efetch-logo.png` (+ `src/app/icon.png` for favicon). */
 export const EFETCH_LOGO_SRC = "/efetch-logo.png";
 
-/** Sidebar profile-style mascot frame (w-10 circle). */
-export function EFetchSidebarAvatar({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/60 bg-white/50 shadow-xs",
-        className,
-      )}
-    >
-      <Image
-        src={EFETCH_LOGO_SRC}
-        alt="E-Fetch"
-        width={1024}
-        height={1024}
-        className="h-full w-full scale-105 object-cover object-[center_35%]"
-        priority
-      />
-    </div>
-  );
-}
-
 export function EFetchLogoMark({
   className,
   size = 44,
