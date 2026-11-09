@@ -77,8 +77,10 @@ export function RecentTenantsTable({
   return (
     <IridescentCard className="overflow-hidden p-0">
       <div className="border-b border-slate-100 px-6 py-4">
-        <h2 className="text-lg font-bold text-slate-900">Recent tenants</h2>
-        <p className="text-sm text-slate-500">Companies, IDs, and bot counts</p>
+        <h2 className="type-card-title">Recent tenants</h2>
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
+          Companies, IDs, and bot counts
+        </p>
       </div>
       <div className="px-2 pb-4">
         {rows.length === 0 ? (

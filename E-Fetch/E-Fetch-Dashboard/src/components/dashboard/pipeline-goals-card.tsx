@@ -62,16 +62,18 @@ export function PipelineGoalsCard({ pipeline }: { pipeline: PipelineMetrics }) {
   return (
     <IridescentCard className="p-6">
       <div className="mb-4">
-        <h2 className="text-lg font-bold text-slate-900">Pipeline performance</h2>
-        <p className="text-sm text-slate-500">Goals vs live aggregates</p>
+        <h2 className="type-card-title">Pipeline performance</h2>
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
+          Goals vs live aggregates
+        </p>
       </div>
       <div className="space-y-5">
         {goals.map((goal) => (
           <div key={goal.label} className="space-y-2">
             <div className="flex justify-between gap-2 text-sm">
               <div>
-                <p className="font-semibold text-slate-800">{goal.label}</p>
-                <p className="text-xs text-slate-400">{goal.target}</p>
+                <p className="font-medium text-slate-800">{goal.label}</p>
+                <p className="text-xs font-normal text-slate-400">{goal.target}</p>
               </div>
               <span className="font-semibold text-violet-700">{goal.value}</span>
             </div>

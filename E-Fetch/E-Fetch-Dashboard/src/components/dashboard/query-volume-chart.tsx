@@ -11,8 +11,10 @@ import {
   YAxis,
 } from "recharts";
 
+import { ChartEmptyState } from "@/components/dashboard/chart-empty-state";
 import { IridescentCard } from "@/components/dashboard/iridescent-card";
 import type { DailySeriesPoint } from "@/lib/types";
+import { LineChart } from "lucide-react";
 
 function formatDay(iso: string) {
   try {
@@ -32,19 +34,18 @@ export function QueryVolumeChart({ series }: { series: DailySeriesPoint[] }) {
   return (
     <IridescentCard className="h-full min-h-[340px] p-6">
       <div className="mb-4">
-        <h2 className="text-lg font-bold text-slate-900">Query & token volume</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="type-card-title">Query & token volume</h2>
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
           Daily RAG traffic over the last 30 days
         </p>
       </div>
       <div className="h-[260px]">
         {!hasData ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-sm text-slate-500">
-            <p>No chat traffic yet.</p>
-            <p className="text-xs text-slate-400">
-              Run a test chat from Chatbots to light up this chart.
-            </p>
-          </div>
+          <ChartEmptyState
+            icon={LineChart}
+            title="No chat traffic yet"
+            description="Run a test chat from Chatbots to light up this chart."
+          />
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>

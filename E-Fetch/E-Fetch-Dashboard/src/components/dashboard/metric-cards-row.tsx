@@ -98,7 +98,7 @@ export function MetricCardsRow({
         const { title, value, icon: Icon, glow, spark, extra } = card;
         const subtitle = "subtitle" in card ? card.subtitle : undefined;
         return (
-        <IridescentCard key={title} glow={glow} className="p-5">
+        <IridescentCard key={title} glow={glow} className="p-6">
           <div className="flex items-start justify-between gap-2">
             <div
               className="rounded-2xl bg-slate-50 p-2.5 text-slate-700"
@@ -110,14 +110,12 @@ export function MetricCardsRow({
             </div>
             {extra}
           </div>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
-            {title}
-          </p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
-            {value}
-          </p>
+          <p className="type-label mt-4">{title}</p>
+          <p className="type-metric mt-1">{value}</p>
           {subtitle ? (
-            <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
+              {subtitle}
+            </p>
           ) : null}
           <div className="mt-3">
             <MiniSparkline

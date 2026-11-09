@@ -3,6 +3,7 @@
 import { EFetchLogoMark } from "@/components/brand/efetch-logo";
 import { HeaderBar } from "@/components/layout/header-bar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export function AppShell({
   title,
@@ -14,27 +15,35 @@ export function AppShell({
   variant?: "default" | "overview";
 }) {
   return (
-    <div className="flex min-h-screen w-full">
-      <aside className="relative hidden w-60 shrink-0 flex-col border-r border-indigo-950/50 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950 shadow-xl shadow-indigo-950/40 md:flex">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-500/10 via-transparent to-transparent"
-          aria-hidden
-        />
-        <div className="relative flex h-16 items-center gap-3 border-b border-white/10 px-5">
-          <EFetchLogoMark size={40} />
+    <div className="flex min-h-screen w-full font-sans">
+      <aside className="sidebar-shell relative hidden w-60 shrink-0 md:flex">
+        <div className="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
+          <EFetchLogoMark size={36} halo />
           <div className="min-w-0 leading-tight">
-            <p className="text-base font-bold tracking-tight text-white">
-              E-Fetch
-            </p>
-            <p className="text-[11px] font-medium uppercase tracking-widest text-cyan-300/90">
+            <p className="type-label text-[10px] text-slate-400">E-Fetch</p>
+            <p className="text-sm font-semibold tracking-tight text-slate-900">
               Dashboard
             </p>
           </div>
         </div>
         <SidebarNav />
-        <div className="relative mt-auto border-t border-white/10 p-4 text-xs text-slate-400">
-          RAG ops console · v0.4
-        </div>
+        <footer className="mt-auto border-t border-slate-200 p-4">
+          <div className="flex items-center gap-3 overflow-visible">
+            <Avatar className="size-9 shrink-0 overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+              <AvatarFallback className="bg-indigo-50 text-xs font-semibold leading-none text-indigo-700">
+                OP
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-slate-800">
+                Operator
+              </p>
+              <p className="text-xs font-normal text-slate-500">
+                RAG console · v0.4
+              </p>
+            </div>
+          </div>
+        </footer>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col dashboard-surface">
         {variant === "default" ? <HeaderBar title={title} /> : null}

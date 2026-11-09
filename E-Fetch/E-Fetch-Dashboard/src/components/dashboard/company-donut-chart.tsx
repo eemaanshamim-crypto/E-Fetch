@@ -2,8 +2,10 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
+import { ChartEmptyState } from "@/components/dashboard/chart-empty-state";
 import { IridescentCard } from "@/components/dashboard/iridescent-card";
 import type { QueriesByCompany } from "@/lib/types";
+import { PieChart as PieChartIcon } from "lucide-react";
 
 const PASTEL_SEGMENTS = [
   "#a8e6cf",
@@ -34,14 +36,18 @@ export function CompanyDonutChart({ rows }: { rows: QueriesByCompany[] }) {
   return (
     <IridescentCard className="p-6">
       <div className="mb-2">
-        <h2 className="text-lg font-bold text-slate-900">Query distribution</h2>
-        <p className="text-sm text-slate-500">Share of volume by tenant</p>
+        <h2 className="type-card-title">Query distribution</h2>
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
+          Share of volume by tenant
+        </p>
       </div>
       <div className="h-[200px]">
         {!hasData ? (
-          <p className="flex h-full items-center justify-center text-center text-sm text-slate-500">
-            Tenants appear here after their first RAG query.
-          </p>
+          <ChartEmptyState
+            icon={PieChartIcon}
+            title="No tenant queries yet"
+            description="Tenants appear here after their first RAG query."
+          />
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>

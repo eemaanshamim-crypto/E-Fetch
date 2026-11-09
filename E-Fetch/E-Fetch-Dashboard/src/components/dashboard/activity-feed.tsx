@@ -26,8 +26,10 @@ export function ActivityFeed({ items }: { items: ActivityItem[] }) {
   return (
     <IridescentCard className="flex max-h-[420px] flex-col p-6">
       <div className="mb-4 shrink-0">
-        <h2 className="text-lg font-bold text-slate-900">Activity timeline</h2>
-        <p className="text-sm text-slate-500">Creation, ingest, and queries</p>
+        <h2 className="type-card-title">Activity timeline</h2>
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
+          Creation, ingest, and queries
+        </p>
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto pr-1">
         {items.length === 0 ? (
