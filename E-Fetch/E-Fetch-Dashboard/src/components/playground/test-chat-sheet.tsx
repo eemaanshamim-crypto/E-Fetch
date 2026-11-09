@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { EFetchLogoMark } from "@/components/brand/efetch-logo";
+import { EFetchLogoAvatar } from "@/components/shared/logo-avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -102,7 +102,7 @@ export function TestChatSheet({
       >
         <SheetHeader className="space-y-3">
           <div className="flex items-center gap-3">
-            <EFetchLogoMark size={36} />
+            <EFetchLogoAvatar size={36} showFullAura />
             <div className="min-w-0 text-left">
               <SheetTitle className="truncate">
                 Test chat — {chatbot?.name ?? "Chatbot"}
@@ -134,7 +134,7 @@ export function TestChatSheet({
           <div className="flex-1 space-y-3 overflow-y-auto py-4">
             {turns.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-6 text-center">
-                <EFetchLogoMark size={48} className="opacity-75" />
+                <EFetchLogoAvatar size={48} showFullAura className="opacity-90" />
                 <p className="text-sm text-muted-foreground">
                   Ask a question about the ingested site content.
                 </p>

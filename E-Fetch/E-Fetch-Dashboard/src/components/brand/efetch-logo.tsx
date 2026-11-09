@@ -2,42 +2,53 @@ import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
-/** Official mark: `public/efetch-logo.png` (+ `src/app/icon.png` for favicon). */
+/**
+ * Official circular mascot mark.
+ * Source: `src/assets/logo.png` → `public/logo.png` (also mirrored as `efetch-logo.png`, `src/app/icon.png`).
+ */
 export const EFETCH_LOGO_SRC = "/efetch-logo.png";
+export const EFETCH_SIDEBAR_LOGO_SRC = "/logo.png";
 
 export function EFetchLogoMark({
   className,
   size = 44,
-  halo: _legacyHalo,
+  showFullAura = true,
 }: {
   className?: string;
-  /** Pixel size; default 44 matches `w-11 h-11`. */
+  /** Pixel width/height (default 44 = `w-11 h-11`). */
   size?: number;
-  /** @deprecated No CSS halo ring; the asset includes its own artwork. */
-  halo?: boolean;
+  /** When true, uses object-contain + visible overflow so the pastel halo is not clipped. */
+  showFullAura?: boolean;
 }) {
-  const useDefaultSize = size === 44;
+  const isDefault = size === 44;
 
   return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full",
-        useDefaultSize ? "h-11 w-11" : "",
+        "relative flex shrink-0 items-center justify-center",
+        isDefault ? "h-11 w-11" : "",
+        showFullAura ? "overflow-visible" : "overflow-hidden rounded-full",
         className,
       )}
-      style={useDefaultSize ? undefined : { width: size, height: size }}
+      style={isDefault ? undefined : { width: size, height: size }}
     >
       <Image
         src={EFETCH_LOGO_SRC}
         alt="E-Fetch"
         width={1024}
         height={1024}
-        className="h-full w-full object-cover"
+        className={cn(
+          "h-full w-full",
+          showFullAura ? "object-contain" : "rounded-full object-cover",
+        )}
         priority
       />
     </div>
   );
 }
+
+/** Sidebar / profile-style circular mascot (alias). */
+export const EFetchLogoAvatar = EFetchLogoMark;
 
 export function EFetchLogoSubtle({
   className,
@@ -48,10 +59,7 @@ export function EFetchLogoSubtle({
 }) {
   return (
     <div
-      className={cn(
-        "relative shrink-0 overflow-hidden rounded-full opacity-40",
-        className,
-      )}
+      className={cn("relative shrink-0 overflow-visible", className)}
       style={{ width, height: width }}
     >
       <Image
@@ -60,7 +68,7 @@ export function EFetchLogoSubtle({
         width={1024}
         height={1024}
         aria-hidden
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain opacity-40"
       />
     </div>
   );

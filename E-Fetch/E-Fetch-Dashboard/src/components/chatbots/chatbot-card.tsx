@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, MessageSquare, Pencil } from "lucide-react";
+import { Code2, ExternalLink, MessageSquare, Pencil } from "lucide-react";
 
 import { ChatbotFormDialog } from "@/components/chatbots/chatbot-form-dialog";
+import { EmbedCodeDialog } from "@/components/chatbots/embed-code-dialog";
 import { IngestStatusBadge } from "@/components/chatbots/ingest-status-badge";
 import { TriggerIngestButton } from "@/components/chatbots/trigger-ingest-button";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,7 @@ export function ChatbotCard({
   onTestChat: (chatbot: Chatbot) => void;
 }) {
   const [editOpen, setEditOpen] = useState(false);
+  const [embedOpen, setEmbedOpen] = useState(false);
 
   useIngestPolling(chatbot, onPatch);
 
@@ -100,6 +102,22 @@ export function ChatbotCard({
             <MessageSquare className="size-3.5" />
             Test chat
           </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="rounded-xl border-slate-200 bg-white hover:bg-slate-50"
+            disabled={!chatReady}
+            title={
+              chatReady
+                ? undefined
+                : "Embed is available when ingest status is Ready"
+            }
+            onClick={() => setEmbedOpen(true)}
+          >
+            <Code2 className="size-3.5" />
+            Embed code
+          </Button>
         </div>
       </article>
 
@@ -110,6 +128,12 @@ export function ChatbotCard({
         companyId={chatbot.company_id}
         chatbot={chatbot}
         onSaved={onRefresh}
+      />
+
+      <EmbedCodeDialog
+        chatbot={chatbot}
+        open={embedOpen}
+        onOpenChange={setEmbedOpen}
       />
     </>
   );

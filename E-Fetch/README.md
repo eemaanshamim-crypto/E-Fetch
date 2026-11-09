@@ -25,3 +25,13 @@ npm install && npm run dev
 ```
 
 Dashboard: http://localhost:3000 — API docs: http://127.0.0.1:8742/docs
+
+## Quick start (embed widget — Phase 5)
+
+From `E-Fetch-Chatbot/`:
+
+```bash
+npm install && npm run build
+```
+
+From `E-Fetch-backend/` (with API running on port `8742`), the widget is at `/static/efetch-widget.js`. Use **Embed code** on a ready chatbot in the Dashboard, or see `E-Fetch-Chatbot/demo/embed-test.html`.

@@ -1,7 +1,7 @@
 "use client";
 
-import { EFetchLogoMark } from "@/components/brand/efetch-logo";
 import { HeaderBar } from "@/components/layout/header-bar";
+import { SidebarHeader } from "@/components/layout/sidebar-header";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -17,15 +17,7 @@ export function AppShell({
   return (
     <div className="flex min-h-screen w-full font-sans">
       <aside className="sidebar-shell relative hidden w-60 shrink-0 md:flex">
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
-          <EFetchLogoMark />
-          <div className="flex min-w-0 flex-col justify-center leading-tight">
-            <span className="text-sm font-semibold tracking-tight text-slate-900">
-              E-Fetch
-            </span>
-            <span className="text-xs font-normal text-slate-500">Dashboard</span>
-          </div>
-        </div>
+        <SidebarHeader />
         <SidebarNav />
         <footer className="mt-auto border-t border-slate-200 p-4">
           <div className="flex items-center gap-3 overflow-visible">

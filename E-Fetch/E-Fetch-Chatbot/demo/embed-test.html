@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Fetch widget embed test</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      code {
+        background: #f1f5f9;
+        padding: 0.15rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Embed test page</h1>
+    <p>
+      This page loads <code>efetch-widget.js</code> from the API host. Replace
+      <code>CHATBOT_UUID</code> below with a ready chatbot id.
+    </p>
+  </body>
+  <script
+    src="http://127.0.0.1:8742/static/efetch-widget.js"
+    data-chatbot-id="CHATBOT_UUID"
+    data-api-base="http://127.0.0.1:8742/api/v1"
+    data-title="Support"
+    async
+  ></script>
+</html>
