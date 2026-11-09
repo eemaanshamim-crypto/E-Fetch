@@ -4,9 +4,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * Official circular mascot mark.
- * Source of truth: `src/assets/efetch-logo.png` (mirrored to `public/efetch-logo.png` + `src/app/icon.png`).
+ * Source: `src/assets/logo.png` → `public/logo.png` (also mirrored as `efetch-logo.png`, `src/app/icon.png`).
  */
 export const EFETCH_LOGO_SRC = "/efetch-logo.png";
+export const EFETCH_SIDEBAR_LOGO_SRC = "/logo.png";
 
 export function EFetchLogoMark({
   className,
