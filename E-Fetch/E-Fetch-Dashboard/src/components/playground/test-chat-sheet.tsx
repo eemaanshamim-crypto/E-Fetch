@@ -99,7 +99,7 @@ export function TestChatSheet({
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-lg">
         <SheetHeader className="space-y-3">
           <div className="flex items-center gap-3">
-            <EFetchLogoMark size={32} />
+            <EFetchLogoMark size={36} />
             <div className="min-w-0 text-left">
               <SheetTitle className="truncate">
                 Test chat — {chatbot?.name ?? "Chatbot"}
