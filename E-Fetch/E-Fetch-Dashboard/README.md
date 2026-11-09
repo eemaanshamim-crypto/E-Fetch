@@ -18,6 +18,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Brand assets
+
+| File | Purpose |
+|------|---------|
+| [`public/efetch-logo.png`](public/efetch-logo.png) | UI logo (`EFetchLogoMark` / `EFetchLogoSubtle`) |
+| [`public/logo.png`](public/logo.png) | Same asset (alias) |
+| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon |
+
+Replace all three together when updating the mark. Components: [`src/components/brand/efetch-logo.tsx`](src/components/brand/efetch-logo.tsx).
+
 ## Environment
 
 | Variable | Default |
