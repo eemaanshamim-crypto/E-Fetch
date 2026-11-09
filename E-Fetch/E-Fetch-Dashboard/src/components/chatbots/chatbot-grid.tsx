@@ -13,7 +13,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCompanyFilter } from "@/context/company-filter-context";
@@ -40,6 +39,11 @@ export function ChatbotGrid() {
   };
 
   const filterValue = selectedCompanyId ?? ALL;
+  const filterLabel =
+    selectedCompanyId == null
+      ? "All companies"
+      : (companies.find((c) => c.id === selectedCompanyId)?.name ??
+        "Company filter");
 
   return (
     <div className="space-y-6">
@@ -51,7 +55,7 @@ export function ChatbotGrid() {
           }
         >
           <SelectTrigger className="w-full sm:w-64">
-            <SelectValue placeholder="Company filter" />
+            <span className="line-clamp-1 text-left">{filterLabel}</span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>All companies</SelectItem>
