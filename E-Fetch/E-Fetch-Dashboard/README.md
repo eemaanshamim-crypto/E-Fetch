@@ -22,11 +22,18 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | File | Purpose |
 |------|---------|
-| [`public/efetch-logo.png`](public/efetch-logo.png) | Official dog mark (`EFetchLogo*` components) |
-| [`public/logo.png`](public/logo.png) | Same file (optional alias) |
+| [`public/efetch-logo.png`](public/efetch-logo.png) | Official dog mark used in the UI (`logo.png` is a duplicate) |
 | [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router) |
 
-To update branding, replace those PNGs together (square, 1024×1024 today). Shared usage lives in [`src/components/brand/efetch-logo.tsx`](src/components/brand/efetch-logo.tsx).
+## Brand assets
+
+| File | Purpose |
+|------|---------|
+| [`public/efetch-logo.png`](public/efetch-logo.png) | Official square logo (primary path for `EFetchLogo*` components) |
+| [`public/logo.png`](public/logo.png) | Same asset (alias for docs / external links) |
+| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router auto-detects this file) |
+
+To update branding: replace `public/efetch-logo.png` and copy the same file to `src/app/icon.png` (square, ≥256×256 recommended).
 
 ## Environment
 
