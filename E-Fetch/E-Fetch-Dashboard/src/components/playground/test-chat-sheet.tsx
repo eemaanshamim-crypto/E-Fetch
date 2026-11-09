@@ -96,7 +96,10 @@ export function TestChatSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col sm:max-w-lg">
+      <SheetContent
+        side="right"
+        className="flex w-full flex-col sm:max-w-2xl"
+      >
         <SheetHeader className="space-y-3">
           <div className="flex items-center gap-3">
             <EFetchLogoMark size={36} />
@@ -127,88 +130,96 @@ export function TestChatSheet({
           </Button>
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto py-4">
-          {turns.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <EFetchLogoMark size={48} className="opacity-75" />
-              <p className="text-sm text-muted-foreground">
-                Ask a question about the ingested site content.
-              </p>
-            </div>
-          ) : null}
-          {turns.map((turn) => (
-            <div
-              key={turn.id}
-              className={
-                turn.role === "user"
-                  ? "ml-8 rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground"
-                  : "mr-4 space-y-2 rounded-lg border bg-card px-3 py-2 text-sm"
-              }
-            >
-              {turn.error ? (
-                <p className="text-destructive">{turn.error}</p>
-              ) : (
-                <p className="whitespace-pre-wrap">{turn.content}</p>
-              )}
-              {turn.sources && turn.sources.length > 0 ? (
-                <details className="text-xs text-muted-foreground">
-                  <summary className="cursor-pointer font-medium">
-                    {turn.sources.length} source
-                    {turn.sources.length === 1 ? "" : "s"}
-                  </summary>
-                  <ul className="mt-2 space-y-2">
-                    {turn.sources.map((s) => (
-                      <li key={`${s.chunk_index}-${s.source_url}`}>
-                        <span className="font-mono">#{s.chunk_index}</span>{" "}
-                        <a
-                          href={s.source_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-primary hover:underline"
-                        >
-                          {s.source_url}
-                        </a>
-                        <p className="mt-1 line-clamp-3">{s.snippet}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
-            </div>
-          ))}
-          {sending ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" />
-              Waiting for reply…
-            </div>
-          ) : null}
-          <div ref={bottomRef} />
-        </div>
+        <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col px-2 sm:px-4">
+          <div className="flex-1 space-y-3 overflow-y-auto py-4">
+            {turns.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 py-6 text-center">
+                <EFetchLogoMark size={48} className="opacity-75" />
+                <p className="text-sm text-muted-foreground">
+                  Ask a question about the ingested site content.
+                </p>
+              </div>
+            ) : null}
+            {turns.map((turn) => (
+              <div
+                key={turn.id}
+                className={`flex w-full ${
+                  turn.role === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
+                <div
+                  className={
+                    turn.role === "user"
+                      ? "max-w-[88%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground"
+                      : "max-w-[88%] space-y-2 rounded-lg border bg-card px-3 py-2 text-sm"
+                  }
+                >
+                  {turn.error ? (
+                    <p className="text-destructive">{turn.error}</p>
+                  ) : (
+                    <p className="whitespace-pre-wrap">{turn.content}</p>
+                  )}
+                  {turn.sources && turn.sources.length > 0 ? (
+                    <details className="text-xs text-muted-foreground">
+                      <summary className="cursor-pointer font-medium">
+                        {turn.sources.length} source
+                        {turn.sources.length === 1 ? "" : "s"}
+                      </summary>
+                      <ul className="mt-2 space-y-2">
+                        {turn.sources.map((s) => (
+                          <li key={`${s.chunk_index}-${s.source_url}`}>
+                            <span className="font-mono">#{s.chunk_index}</span>{" "}
+                            <a
+                              href={s.source_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-primary hover:underline"
+                            >
+                              {s.source_url}
+                            </a>
+                            <p className="mt-1 line-clamp-3">{s.snippet}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+            {sending ? (
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" />
+                Waiting for reply…
+              </div>
+            ) : null}
+            <div ref={bottomRef} />
+          </div>
 
-        <div className="space-y-2 border-t pt-4">
-          <Label htmlFor="test-message" className="sr-only">
-            Message
-          </Label>
-          <Textarea
-            id="test-message"
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Type a test question…"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void send();
-              }
-            }}
-          />
-          <Button
-            className="w-full"
-            disabled={sending || !message.trim()}
-            onClick={() => void send()}
-          >
-            Send
-          </Button>
+          <div className="space-y-2 border-t pt-4 pb-1">
+            <Label htmlFor="test-message" className="sr-only">
+              Message
+            </Label>
+            <Textarea
+              id="test-message"
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Type a test question…"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void send();
+                }
+              }}
+            />
+            <Button
+              className="w-full"
+              disabled={sending || !message.trim()}
+              onClick={() => void send()}
+            >
+              Send
+            </Button>
+          </div>
         </div>
       </SheetContent>
     </Sheet>
