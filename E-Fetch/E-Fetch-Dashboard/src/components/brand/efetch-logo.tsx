@@ -8,39 +8,31 @@ export const EFETCH_LOGO_SRC = "/efetch-logo.png";
 export function EFetchLogoMark({
   className,
   size = 40,
-  halo = false,
+  halo: _halo = false,
 }: {
   className?: string;
+  /** Pixel width/height of the circular avatar (default 40 = `w-10 h-10`). */
   size?: number;
+  /** @deprecated Halo is part of the asset; no extra CSS ring is applied. */
   halo?: boolean;
 }) {
-  const inner = (
+  return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full",
+        size === 40 ? "h-10 w-10" : "",
         className,
       )}
-      style={{ width: size, height: size }}
+      style={size !== 40 ? { width: size, height: size } : undefined}
     >
       <Image
         src={EFETCH_LOGO_SRC}
         alt="E-Fetch"
         width={1024}
         height={1024}
-        className="size-[86%] object-contain"
+        className="h-full w-full rounded-full object-cover"
         priority
       />
-    </div>
-  );
-
-  if (!halo) return inner;
-
-  return (
-    <div
-      className="logo-halo-ring flex shrink-0 items-center justify-center rounded-full p-[2px]"
-      style={{ width: size + 4, height: size + 4 }}
-    >
-      {inner}
     </div>
   );
 }
@@ -53,14 +45,18 @@ export function EFetchLogoSubtle({
   width?: number;
 }) {
   return (
-    <Image
-      src={EFETCH_LOGO_SRC}
-      alt=""
-      width={1024}
-      height={1024}
-      aria-hidden
-      className={cn("h-auto object-contain opacity-40", className)}
-      style={{ width }}
-    />
+    <div
+      className={cn("relative overflow-hidden rounded-full opacity-40", className)}
+      style={{ width, height: width }}
+    >
+      <Image
+        src={EFETCH_LOGO_SRC}
+        alt=""
+        width={1024}
+        height={1024}
+        aria-hidden
+        className="h-full w-full rounded-full object-cover"
+      />
+    </div>
   );
 }
