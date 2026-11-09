@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     llm_provider: str = "openai"
     openai_chat_model: str = "gpt-4o-mini"
     groq_api_key: str | None = None
-    groq_chat_model: str = "llama-3.3-70b-versatile"
+    groq_chat_model: str = "openai/gpt-oss-20b"
     rag_top_k: int = 4
     rag_min_score: float | None = None
     chat_max_tokens: int = 512

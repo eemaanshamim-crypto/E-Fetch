@@ -40,7 +40,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | `OPENAI_API_KEY` | required when `LLM_PROVIDER=openai` |
 | `OPENAI_CHAT_MODEL` | `gpt-4o-mini` |
 | `GROQ_API_KEY` | required when `LLM_PROVIDER=groq` |
-| `GROQ_CHAT_MODEL` | `llama-3.3-70b-versatile` |
+| `GROQ_CHAT_MODEL` | `openai/gpt-oss-20b` |
 | `RAG_TOP_K` | `4` |
 | `CHAT_MAX_TOKENS` / `CHAT_TEMPERATURE` | `512` / `0.2` |
 
@@ -48,7 +48,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 
 | Method | Path | Description |
 |--------|------|-------------|
-| POST | `/api/v1/companies` | Create company |
+| POST | `/api/v1/companies` | Create company (`name` required; optional `phone`, `email`, `address`) |
 | GET | `/api/v1/companies` | List companies |
 | GET/PATCH/DELETE | `/api/v1/companies/{company_id}` | Company CRUD |
 | POST | `/api/v1/companies/{company_id}/chatbots` | Create chatbot |
@@ -56,7 +56,8 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 | GET/PATCH/DELETE | `/api/v1/chatbots/{chatbot_id}` | Chatbot CRUD |
 | POST | `/api/v1/chatbots/{chatbot_id}/ingest` | Start scrape → chunk → embed (202) |
 | GET | `/api/v1/chatbots/{chatbot_id}/ingest/status` | Ingest status & chunk count |
-| POST | `/api/v1/chatbots/{chatbot_id}/chat` | RAG + LLM visitor Q&A (`reply`, `sources`) |
+| POST | `/api/v1/chatbots/{chatbot_id}/chat` | RAG + LLM visitor Q&A (`reply`, `sources`); successful calls are logged to `chat_request_logs` |
+| GET | `/api/v1/analytics/overview` | Dashboard aggregates: totals, 30-day series, queries by company, pipeline metrics, recent activity |
 
 `ChatbotRead` includes `ingest_status` (`idle`, `pending`, `running`, `ready`, `failed`), `ingest_error`, `chunk_count`, `last_ingested_at`.
 
@@ -78,7 +79,7 @@ Set chat credentials in `.env` (Groq example):
 ```env
 LLM_PROVIDER=groq
 GROQ_API_KEY=gsk_...
-GROQ_CHAT_MODEL=llama-3.3-70b-versatile
+GROQ_CHAT_MODEL=openai/gpt-oss-20b
 ```
 
 OpenAI example: `LLM_PROVIDER=openai` and `OPENAI_API_KEY=sk-...`.

@@ -1,5 +1,6 @@
 from unittest.mock import MagicMock, patch
 
+from app.services.llm.types import GroundedReplyResult, TokenUsage
 from app.services.retriever import RetrievedChunk, RetrievalResult
 
 
@@ -22,6 +23,7 @@ def test_chat_happy_path(client, monkeypatch):
 
     db_bot = MagicMock()
     db_bot.id = chatbot_id
+    db_bot.company_id = chatbot["company_id"]
     db_bot.name = "Support Bot"
     db_bot.business_type = "ecommerce"
     db_bot.ingest_status = "ready"
@@ -46,7 +48,10 @@ def test_chat_happy_path(client, monkeypatch):
     ):
         mock_retriever_cls.return_value.retrieve.return_value = retrieval
         mock_llm_factory.return_value.generate_grounded_reply.return_value = (
-            "You can return items within 30 days."
+            GroundedReplyResult(
+                reply="You can return items within 30 days.",
+                usage=TokenUsage(total_tokens=10, prompt_tokens=6, completion_tokens=4),
+            )
         )
         resp = client.post(
             f"/api/v1/chatbots/{chatbot_id}/chat",
@@ -61,7 +66,9 @@ def test_chat_happy_path(client, monkeypatch):
 
 
 def test_chat_503_without_api_key(client, monkeypatch):
+    monkeypatch.setattr("app.config.settings.llm_provider", "openai")
     monkeypatch.setattr("app.config.settings.openai_api_key", None)
+    monkeypatch.setattr("app.config.settings.groq_api_key", None)
     chatbot = _create_ready_chatbot(client)
     resp = client.post(
         f"/api/v1/chatbots/{chatbot['id']}/chat",

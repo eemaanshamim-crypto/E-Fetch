@@ -5,7 +5,12 @@ from app.schemas.company import CompanyCreate, CompanyUpdate
 
 
 def create_company(db: Session, data: CompanyCreate) -> Company:
-    company = Company(name=data.name)
+    company = Company(
+        name=data.name,
+        phone=data.phone,
+        email=str(data.email) if data.email is not None else None,
+        address=data.address,
+    )
     db.add(company)
     db.commit()
     db.refresh(company)
@@ -21,8 +26,17 @@ def list_companies(db: Session, skip: int = 0, limit: int = 100) -> list[Company
 
 
 def update_company(db: Session, company: Company, data: CompanyUpdate) -> Company:
-    if data.name is not None:
-        company.name = data.name
+    updates = data.model_dump(exclude_unset=True)
+    if "name" in updates:
+        company.name = updates["name"]
+    if "phone" in updates:
+        company.phone = updates["phone"]
+    if "email" in updates:
+        company.email = (
+            str(updates["email"]) if updates["email"] is not None else None
+        )
+    if "address" in updates:
+        company.address = updates["address"]
     db.commit()
     db.refresh(company)
     return company
