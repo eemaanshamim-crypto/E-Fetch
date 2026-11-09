@@ -20,6 +20,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+!E-Fetch/E-Fetch-Dashboard/src/lib/
+!E-Fetch/E-Fetch-Dashboard/src/lib/**
 lib64/
 parts/
 sdist/
