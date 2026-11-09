@@ -1,6 +1,7 @@
 "use client";
 
-import { EFetchLogoMark } from "@/components/brand/efetch-logo";
+import { Sparkles } from "lucide-react";
+
 import { HeaderBar } from "@/components/layout/header-bar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 
@@ -19,7 +20,9 @@ export function AppShell({
           aria-hidden
         />
         <div className="relative flex h-16 items-center gap-3 border-b border-white/10 px-5">
-          <EFetchLogoMark size={36} />
+          <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-cyan-500/30">
+            <Sparkles className="size-5 text-white" strokeWidth={2.25} />
+          </div>
           <div className="leading-tight">
             <p className="text-base font-bold tracking-tight text-white">
               E-Fetch

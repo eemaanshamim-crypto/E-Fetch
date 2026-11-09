@@ -18,15 +18,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Brand assets
-
-| File | Purpose |
-|------|---------|
-| [`public/efetch-logo.png`](public/efetch-logo.png) | Official square logo (UI via `EFetchLogo*` components) |
-| [`src/app/icon.png`](src/app/icon.png) | Browser tab favicon (Next.js App Router) |
-
-Replace both files with an updated export from design; keep a transparent PNG if you remove the built-in crop for the sidebar mark.
-
 ## Environment
 
 | Variable | Default |
