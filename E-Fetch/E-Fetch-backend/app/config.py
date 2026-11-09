@@ -19,6 +19,13 @@ class Settings(BaseSettings):
     chunk_overlap: int = 150
     auto_ingest_on_create: bool = False
 
+    crawl_max_pages: int = 20
+    crawl_max_depth: int = 2
+    crawl_mode: str = "sitemap_then_links"
+    crawl_rate_limit_delay_sec: float = 0.5
+    sync_interval_days: int = 7
+    sync_enabled_default: bool = False
+
     llm_provider: str = "openai"
     openai_chat_model: str = "gpt-4o-mini"
     groq_api_key: str | None = None

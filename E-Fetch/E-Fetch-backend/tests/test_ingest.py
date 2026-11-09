@@ -15,7 +15,9 @@ def test_ingest_endpoint_202(client):
     with patch("app.api.v1.chatbots.run_ingest_background"):
         resp = client.post(f"/api/v1/chatbots/{chatbot['id']}/ingest")
     assert resp.status_code == 202
-    assert resp.json()["status"] == "pending"
+    body = resp.json()
+    assert body["status"] == "pending"
+    assert body["mode"] == "full"
 
     status = client.get(f"/api/v1/chatbots/{chatbot['id']}/ingest/status")
     assert status.status_code == 200
@@ -53,7 +55,7 @@ def test_ingest_status_transitions(client):
     )
     chatbot_id = create.json()["id"]
 
-    def fake_background(chatbot_id: str) -> None:
+    def fake_background(chatbot_id: str, mode: str = "full") -> None:
         from app.crud import chatbot as crud_chatbot
         from app.database import SessionLocal
 
@@ -73,6 +75,24 @@ def test_ingest_status_transitions(client):
     status = client.get(f"/api/v1/chatbots/{chatbot_id}/ingest/status").json()
     assert status["ingest_status"] == "ready"
     assert status["chunk_count"] == 3
+
+
+def test_ingest_incremental_mode_query(client):
+    company = client.post("/api/v1/companies", json={"name": "CoInc"}).json()
+    chatbot = client.post(
+        f"/api/v1/companies/{company['id']}/chatbots",
+        json={
+            "name": "Bot",
+            "website_url": "https://example.com",
+            "business_type": "saas",
+        },
+    ).json()
+    with patch("app.api.v1.chatbots.run_ingest_background"):
+        resp = client.post(
+            f"/api/v1/chatbots/{chatbot['id']}/ingest?mode=incremental"
+        )
+    assert resp.status_code == 202
+    assert resp.json()["mode"] == "incremental"
 
 
 def test_delete_chatbot_calls_chroma_delete(client, monkeypatch):

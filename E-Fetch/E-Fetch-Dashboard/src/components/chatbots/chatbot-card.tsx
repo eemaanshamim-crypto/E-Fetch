@@ -6,7 +6,10 @@ import { Code2, ExternalLink, MessageSquare, Pencil } from "lucide-react";
 import { ChatbotFormDialog } from "@/components/chatbots/chatbot-form-dialog";
 import { EmbedCodeDialog } from "@/components/chatbots/embed-code-dialog";
 import { IngestStatusBadge } from "@/components/chatbots/ingest-status-badge";
-import { TriggerIngestButton } from "@/components/chatbots/trigger-ingest-button";
+import {
+  TriggerIncrementalSyncButton,
+  TriggerIngestButton,
+} from "@/components/chatbots/trigger-ingest-button";
 import { Button } from "@/components/ui/button";
 import { useIngestPolling } from "@/hooks/use-ingest-polling";
 import type { Chatbot } from "@/lib/types";
@@ -64,9 +67,25 @@ export function ChatbotCard({
 
         <dl className="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-500">
           <div>
+            <dt className="font-medium text-slate-700">Pages crawled</dt>
+            <dd className="font-semibold tabular-nums text-slate-900">
+              {chatbot.ingest_status === "running" &&
+              chatbot.ingest_progress_pages != null
+                ? `${chatbot.ingest_progress_pages}…`
+                : chatbot.pages_crawled}
+            </dd>
+          </div>
+          <div>
             <dt className="font-medium text-slate-700">Chunks</dt>
             <dd className="font-semibold tabular-nums text-slate-900">
               {chatbot.chunk_count}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-slate-700">Crawl limits</dt>
+            <dd>
+              {chatbot.crawl_max_pages ?? "default"} pg · depth{" "}
+              {chatbot.crawl_max_depth ?? "default"}
             </dd>
           </div>
           <div>
@@ -81,6 +100,7 @@ export function ChatbotCard({
 
         <div className="mt-4 flex flex-wrap gap-2">
           <TriggerIngestButton chatbot={chatbot} onTriggered={onPatch} />
+          <TriggerIncrementalSyncButton chatbot={chatbot} onTriggered={onPatch} />
           <Button
             type="button"
             size="sm"

@@ -2,13 +2,14 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
 if TYPE_CHECKING:
     from app.models.company import Company
+    from app.models.crawled_page import CrawledPage
 
 
 class Chatbot(Base):
@@ -36,6 +37,19 @@ class Chatbot(Base):
     chunk_count: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default="0"
     )
+    pages_crawled: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
+    crawl_max_pages: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    crawl_max_depth: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    crawl_mode: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    sync_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
+    last_sync_scheduled_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    ingest_progress_pages: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -44,3 +58,7 @@ class Chatbot(Base):
     )
 
     company: Mapped["Company"] = relationship(back_populates="chatbots")
+    crawled_pages: Mapped[list["CrawledPage"]] = relationship(
+        back_populates="chatbot",
+        cascade="all, delete-orphan",
+    )

@@ -3,6 +3,7 @@ import type {
   Chatbot,
   ChatbotCreate,
   ChatbotUpdate,
+  IngestMode,
   IngestStatusRead,
   IngestTriggerResponse,
 } from "@/lib/types";
@@ -37,8 +38,10 @@ export function updateChatbot(
 
 export function triggerIngest(
   chatbotId: string,
+  mode: IngestMode = "full",
 ): Promise<IngestTriggerResponse> {
-  return fetchJson<IngestTriggerResponse>(`/chatbots/${chatbotId}/ingest`, {
+  const q = `?mode=${encodeURIComponent(mode)}`;
+  return fetchJson<IngestTriggerResponse>(`/chatbots/${chatbotId}/ingest${q}`, {
     method: "POST",
   });
 }

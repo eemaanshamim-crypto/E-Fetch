@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.router import api_router
 from app.config import settings
+from app.scheduler import start_scheduler, stop_scheduler
 
 logger = logging.getLogger(__name__)
 
@@ -17,10 +18,12 @@ async def lifespan(_app: FastAPI):
     chroma_path = Path(settings.chroma_persist_dir)
     chroma_path.mkdir(parents=True, exist_ok=True)
     logger.info("ChromaDB persist directory: %s", chroma_path.resolve())
+    start_scheduler()
     yield
+    stop_scheduler()
 
 
-app = FastAPI(title="E-Fetch API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="E-Fetch API", version="0.4.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

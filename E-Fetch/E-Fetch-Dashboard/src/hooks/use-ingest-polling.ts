@@ -31,6 +31,8 @@ export function useIngestPolling(
           ingest_status: status.ingest_status,
           ingest_error: status.ingest_error,
           chunk_count: status.chunk_count,
+          pages_crawled: status.pages_crawled,
+          ingest_progress_pages: status.ingest_progress_pages,
           last_ingested_at: status.last_ingested_at,
         });
 
@@ -39,7 +41,7 @@ export function useIngestPolling(
           status.ingest_status === "ready"
         ) {
           toast.success(`${chatbot.name} ingest finished`, {
-            description: `${status.chunk_count} chunks indexed`,
+            description: `${status.pages_crawled} pages · ${status.chunk_count} chunks`,
           });
         }
         if (

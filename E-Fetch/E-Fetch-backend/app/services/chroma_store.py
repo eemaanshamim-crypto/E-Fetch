@@ -57,6 +57,30 @@ class ChromaStore:
         collection = self.get_or_create_collection(chatbot_id)
         collection.upsert(ids=ids, documents=documents, metadatas=metadatas)
 
+    def delete_ids(self, chatbot_id: str, ids: list[str]) -> None:
+        if not ids:
+            return
+        try:
+            collection = self._client.get_collection(
+                name=collection_name(chatbot_id),
+                embedding_function=self._embedding_fn,
+            )
+        except (ValueError, chromadb.errors.NotFoundError):
+            return
+        collection.delete(ids=ids)
+
+    def list_ids_for_source_url(self, chatbot_id: str, source_url: str) -> list[str]:
+        try:
+            collection = self._client.get_collection(
+                name=collection_name(chatbot_id),
+                embedding_function=self._embedding_fn,
+            )
+        except (ValueError, chromadb.errors.NotFoundError):
+            return []
+        result = collection.get(where={"source_url": source_url}, include=[])
+        ids = result.get("ids") or []
+        return list(ids)
+
     def count(self, chatbot_id: str) -> int:
         try:
             collection = self._client.get_collection(

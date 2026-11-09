@@ -55,7 +55,7 @@ def _fallback_extract(html: str) -> str:
 
 
 class WebsiteScraper:
-    def fetch_text(self, url: str) -> tuple[str, str]:
+    def fetch_html(self, url: str) -> tuple[str, str]:
         _validate_url(url)
         timeout = httpx.Timeout(settings.scrape_timeout_seconds)
         try:
@@ -78,7 +78,10 @@ class WebsiteScraper:
             content = content[: settings.scrape_max_bytes]
 
         html = content.decode(response.encoding or "utf-8", errors="replace")
-        final_url = str(response.url)
+        return html, str(response.url)
+
+    def fetch_text(self, url: str) -> tuple[str, str]:
+        html, final_url = self.fetch_html(url)
 
         text = trafilatura.extract(html, url=final_url, include_comments=False)
         if not text or len(text.strip()) < 50:

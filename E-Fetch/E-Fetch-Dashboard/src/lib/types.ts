@@ -5,6 +5,13 @@ export type IngestStatus =
   | "ready"
   | "failed";
 
+export type CrawlMode =
+  | "sitemap_only"
+  | "links_only"
+  | "sitemap_then_links";
+
+export type IngestMode = "full" | "incremental";
+
 export interface Company {
   id: string;
   name: string;
@@ -24,6 +31,12 @@ export interface Chatbot {
   ingest_status: IngestStatus;
   ingest_error: string | null;
   chunk_count: number;
+  pages_crawled: number;
+  crawl_max_pages: number | null;
+  crawl_max_depth: number | null;
+  crawl_mode: CrawlMode | null;
+  sync_enabled: boolean;
+  ingest_progress_pages: number | null;
   last_ingested_at: string | null;
   created_at: string;
   updated_at: string;
@@ -32,6 +45,7 @@ export interface Chatbot {
 export interface IngestTriggerResponse {
   chatbot_id: string;
   status: string;
+  mode: IngestMode;
 }
 
 export interface IngestStatusRead {
@@ -39,6 +53,8 @@ export interface IngestStatusRead {
   ingest_status: IngestStatus;
   ingest_error: string | null;
   chunk_count: number;
+  pages_crawled: number;
+  ingest_progress_pages: number | null;
   last_ingested_at: string | null;
 }
 
@@ -75,12 +91,20 @@ export interface ChatbotCreate {
   name: string;
   website_url: string;
   business_type: string;
+  crawl_max_pages?: number | null;
+  crawl_max_depth?: number | null;
+  crawl_mode?: CrawlMode | null;
+  sync_enabled?: boolean | null;
 }
 
 export interface ChatbotUpdate {
   name?: string;
   website_url?: string;
   business_type?: string;
+  crawl_max_pages?: number | null;
+  crawl_max_depth?: number | null;
+  crawl_mode?: CrawlMode | null;
+  sync_enabled?: boolean | null;
 }
 
 export interface ChatRequest {

@@ -6,7 +6,7 @@ from app.crud import chatbot as crud_chatbot
 from app.crud import company as crud_company
 from app.database import get_db
 from app.schemas.chatbot import ChatbotCreate, ChatbotRead, ChatbotUpdate
-from app.schemas.ingest import IngestStatusRead, IngestTriggerResponse
+from app.schemas.ingest import IngestMode, IngestStatusRead, IngestTriggerResponse
 from app.services.ingest import run_ingest_background
 
 router = APIRouter(tags=["chatbots"])
@@ -93,6 +93,7 @@ def trigger_ingest_endpoint(
     chatbot_id: str,
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
+    mode: IngestMode = Query(default="full"),
 ):
     chatbot = crud_chatbot.get_chatbot(db, chatbot_id)
     if chatbot is None:
@@ -100,8 +101,8 @@ def trigger_ingest_endpoint(
     if chatbot.ingest_status == "running":
         raise HTTPException(status_code=409, detail="Ingest already in progress")
     crud_chatbot.set_ingest_status(db, chatbot, "pending")
-    background_tasks.add_task(run_ingest_background, chatbot_id)
-    return IngestTriggerResponse(chatbot_id=chatbot_id, status="pending")
+    background_tasks.add_task(run_ingest_background, chatbot_id, mode)
+    return IngestTriggerResponse(chatbot_id=chatbot_id, status="pending", mode=mode)
 
 
 @router.get(
@@ -117,5 +118,7 @@ def get_ingest_status_endpoint(chatbot_id: str, db: Session = Depends(get_db)):
         ingest_status=chatbot.ingest_status,
         ingest_error=chatbot.ingest_error,
         chunk_count=chatbot.chunk_count,
+        pages_crawled=chatbot.pages_crawled,
+        ingest_progress_pages=chatbot.ingest_progress_pages,
         last_ingested_at=chatbot.last_ingested_at,
     )

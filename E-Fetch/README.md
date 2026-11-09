@@ -35,3 +35,7 @@ npm install && npm run build
 ```
 
 From `E-Fetch-backend/` (with API running on port `8742`), the widget is at `/static/efetch-widget.js`. Use **Embed code** on a ready chatbot in the Dashboard, or see `E-Fetch-Chatbot/demo/embed-test.html`.
+
+## Quick start (multi-page crawl — Phase 6)
+
+Ingest uses sitemap + same-host link discovery (`CRAWL_MAX_PAGES`, `CRAWL_MAX_DEPTH` in backend `.env`). Dashboard: **Full crawl** vs **Sync** (incremental). Enable **Weekly automatic sync** per chatbot for APScheduler jobs while uvicorn is running.
