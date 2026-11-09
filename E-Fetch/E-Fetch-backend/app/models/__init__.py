@@ -1,5 +1,6 @@
 from app.database import Base
+from app.models.chat_request_log import ChatRequestLog
 from app.models.chatbot import Chatbot
 from app.models.company import Company
 
-__all__ = ["Base", "Company", "Chatbot"]
+__all__ = ["Base", "Company", "Chatbot", "ChatRequestLog"]
