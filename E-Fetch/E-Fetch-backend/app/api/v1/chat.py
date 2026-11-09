@@ -1,10 +1,7 @@
-import time
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from openai import OpenAIError
 from sqlalchemy.orm import Session
 
-from app.crud import chat_request_log as crud_chat_log
 from app.crud import chatbot as crud_chatbot
 from app.database import get_db
 from app.schemas.chat import ChatRequest, ChatResponse
@@ -43,17 +40,7 @@ def chat_with_bot(
         raise HTTPException(status_code=404, detail="Chatbot not found")
 
     try:
-        started = time.perf_counter()
-        response, llm_result = answer_visitor_question(db, chatbot, body.message)
-        latency_ms = int((time.perf_counter() - started) * 1000)
-        crud_chat_log.create_chat_request_log(
-            db,
-            chatbot_id=chatbot.id,
-            company_id=chatbot.company_id,
-            latency_ms=latency_ms,
-            usage=llm_result.usage,
-        )
-        return response
+        return answer_visitor_question(db, chatbot, body.message)
     except ChatNotReadyError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except NoContextError as exc:

@@ -4,7 +4,6 @@ from openai import OpenAI
 
 from app.config import settings
 from app.services.llm.prompts import SYSTEM_PROMPT_TEMPLATE, build_user_message
-from app.services.llm.types import GroundedReplyResult, TokenUsage
 
 
 @runtime_checkable
@@ -18,7 +17,7 @@ class ChatLLMProvider(Protocol):
         chatbot_name: str,
         user_message: str,
         context: str,
-    ) -> GroundedReplyResult:
+    ) -> str:
         ...
 
 
@@ -52,7 +51,7 @@ class OpenAICompatibleChatProvider:
         chatbot_name: str,
         user_message: str,
         context: str,
-    ) -> GroundedReplyResult:
+    ) -> str:
         system = SYSTEM_PROMPT_TEMPLATE.format(
             chatbot_name=chatbot_name,
             business_type=business_type,
@@ -68,13 +67,4 @@ class OpenAICompatibleChatProvider:
             temperature=settings.chat_temperature,
         )
         choice = response.choices[0].message
-        usage = response.usage
-        token_usage = TokenUsage(
-            total_tokens=usage.total_tokens if usage else None,
-            prompt_tokens=usage.prompt_tokens if usage else None,
-            completion_tokens=usage.completion_tokens if usage else None,
-        )
-        return GroundedReplyResult(
-            reply=(choice.content or "").strip(),
-            usage=token_usage,
-        )
+        return (choice.content or "").strip()

@@ -39,7 +39,6 @@ If the browser blocks requests, ensure backend `CORS_ORIGINS` includes `http://l
 
 ## Features
 
-- **Overview** (`/`) — Zenith-style home grid: KPI cards, 30-day query/token charts (`recharts`), pipeline goal progress bars, recent tenants table, and activity feed from `GET /api/v1/analytics/overview`
 - **Companies** — list, create, rename, set active filter for chatbots
 - **Chatbots** — filtered list, create/edit, ingest trigger, live status polling
 - **Test chat** — sheet UI calling `POST /api/v1/chatbots/{id}/chat` with source citations
