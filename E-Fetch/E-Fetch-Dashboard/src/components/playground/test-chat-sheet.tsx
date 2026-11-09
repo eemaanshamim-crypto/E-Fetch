@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { EFetchLogoMark } from "@/components/brand/efetch-logo";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -96,11 +97,18 @@ export function TestChatSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-lg">
-        <SheetHeader>
-          <SheetTitle>Test chat — {chatbot?.name ?? "Chatbot"}</SheetTitle>
-          <SheetDescription>
-            Messages call POST /chatbots/{"{id}"}/chat on your local API.
-          </SheetDescription>
+        <SheetHeader className="space-y-3">
+          <div className="flex items-center gap-3">
+            <EFetchLogoMark size={32} />
+            <div className="min-w-0 text-left">
+              <SheetTitle className="truncate">
+                Test chat — {chatbot?.name ?? "Chatbot"}
+              </SheetTitle>
+              <SheetDescription className="text-left">
+                Messages call POST /chatbots/{"{id}"}/chat on your local API.
+              </SheetDescription>
+            </div>
+          </div>
         </SheetHeader>
 
         <div className="flex items-center justify-between border-b py-2">
@@ -121,9 +129,12 @@ export function TestChatSheet({
 
         <div className="flex-1 space-y-3 overflow-y-auto py-4">
           {turns.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Ask a question about the ingested site content.
-            </p>
+            <div className="flex flex-col items-center gap-3 py-8 text-center">
+              <EFetchLogoMark size={48} className="opacity-80" />
+              <p className="text-sm text-muted-foreground">
+                Ask a question about the ingested site content.
+              </p>
+            </div>
           ) : null}
           {turns.map((turn) => (
             <div
