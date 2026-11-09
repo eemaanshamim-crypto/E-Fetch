@@ -3,7 +3,6 @@
 import { Plus, Search } from "lucide-react";
 import { useState } from "react";
 
-import { EFetchLogoMark } from "@/components/brand/efetch-logo";
 import { CreateCompanyDialog } from "@/components/companies/create-company-dialog";
 import { ApiHealthIndicator } from "@/components/layout/api-health-indicator";
 import { Button } from "@/components/ui/button";
@@ -29,12 +28,11 @@ export function DashboardHomeHeader({
     <>
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-[#F8FAFC]/95 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:gap-5">
-          <div className="flex min-w-0 shrink-0 items-center gap-3 lg:w-[220px]">
-            <EFetchLogoMark size={40} halo />
-            <div className="min-w-0">
-              <p className="type-label">E-Fetch</p>
-              <h1 className="type-page-title truncate">Overview</h1>
-            </div>
+          <div className="min-w-0 shrink-0 lg:w-48">
+            <h1 className="type-page-title truncate">Overview</h1>
+            <p className="type-body mt-0.5 hidden sm:block">
+              Tenant and RAG operations
+            </p>
           </div>
 
           <HomeSearchField

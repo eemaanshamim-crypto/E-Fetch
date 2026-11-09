@@ -7,40 +7,34 @@ export const EFETCH_LOGO_SRC = "/efetch-logo.png";
 
 export function EFetchLogoMark({
   className,
-  size = 40,
-  halo = false,
+  size = 44,
+  halo: _legacyHalo,
 }: {
   className?: string;
+  /** Pixel size; default 44 matches `w-11 h-11`. */
   size?: number;
+  /** @deprecated No CSS halo ring; the asset includes its own artwork. */
   halo?: boolean;
 }) {
-  const inner = (
+  const useDefaultSize = size === 44;
+
+  return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full",
+        useDefaultSize ? "h-11 w-11" : "",
         className,
       )}
-      style={{ width: size, height: size }}
+      style={useDefaultSize ? undefined : { width: size, height: size }}
     >
       <Image
         src={EFETCH_LOGO_SRC}
         alt="E-Fetch"
         width={1024}
         height={1024}
-        className="size-[86%] object-contain"
+        className="h-full w-full object-cover"
         priority
       />
-    </div>
-  );
-
-  if (!halo) return inner;
-
-  return (
-    <div
-      className="logo-halo-ring flex shrink-0 items-center justify-center rounded-full p-[2px]"
-      style={{ width: size + 4, height: size + 4 }}
-    >
-      {inner}
     </div>
   );
 }
@@ -53,14 +47,21 @@ export function EFetchLogoSubtle({
   width?: number;
 }) {
   return (
-    <Image
-      src={EFETCH_LOGO_SRC}
-      alt=""
-      width={1024}
-      height={1024}
-      aria-hidden
-      className={cn("h-auto object-contain opacity-40", className)}
-      style={{ width }}
-    />
+    <div
+      className={cn(
+        "relative shrink-0 overflow-hidden rounded-full opacity-40",
+        className,
+      )}
+      style={{ width, height: width }}
+    >
+      <Image
+        src={EFETCH_LOGO_SRC}
+        alt=""
+        width={1024}
+        height={1024}
+        aria-hidden
+        className="h-full w-full object-cover"
+      />
+    </div>
   );
 }
