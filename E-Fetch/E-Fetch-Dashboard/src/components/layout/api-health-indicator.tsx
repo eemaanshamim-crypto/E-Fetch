@@ -20,21 +20,23 @@ export function ApiHealthIndicator() {
     <div className="flex items-center gap-2">
       <span
         className={cn(
-          "inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-medium",
+          "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-sm",
           state === "online" &&
-            "border-success/30 bg-success/10 text-success",
+            "border-emerald-300/80 bg-emerald-50 text-emerald-800 shadow-emerald-500/20",
           state === "offline" &&
-            "border-destructive/30 bg-destructive/10 text-destructive",
+            "border-red-300/80 bg-red-50 text-red-800 shadow-red-500/15",
           state === "checking" &&
-            "border-border bg-muted text-muted-foreground",
+            "border-slate-200 bg-slate-50 text-slate-600",
         )}
       >
         <span
           className={cn(
-            "size-2 rounded-full",
-            state === "online" && "bg-success shadow-[0_0_8px] shadow-success/60",
-            state === "offline" && "bg-destructive",
-            state === "checking" && "animate-pulse bg-muted-foreground",
+            "size-2.5 rounded-full",
+            state === "online" &&
+              "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]",
+            state === "offline" &&
+              "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.7)]",
+            state === "checking" && "animate-pulse bg-slate-400",
           )}
         />
         {label}
@@ -43,7 +45,7 @@ export function ApiHealthIndicator() {
         type="button"
         variant="outline"
         size="icon-sm"
-        className="border-border bg-card"
+        className="border-indigo-200 bg-white/80 text-indigo-700 hover:bg-indigo-50"
         onClick={() => void refresh()}
         aria-label="Refresh API health"
       >

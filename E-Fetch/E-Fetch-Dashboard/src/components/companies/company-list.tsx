@@ -64,10 +64,10 @@ function CompanyContactBlock({ company }: { company: Company }) {
     <ul className="space-y-1.5 text-xs text-slate-600">
       {company.email ? (
         <li className="flex items-start gap-2">
-          <Mail className="mt-0.5 size-3.5 shrink-0 text-primary" />
+          <Mail className="mt-0.5 size-3.5 shrink-0 text-indigo-500" />
           <a
             href={`mailto:${company.email}`}
-            className="font-medium text-primary hover:underline"
+            className="font-medium text-indigo-600 hover:text-cyan-600 hover:underline"
           >
             {company.email}
           </a>
@@ -75,13 +75,13 @@ function CompanyContactBlock({ company }: { company: Company }) {
       ) : null}
       {company.phone ? (
         <li className="flex items-start gap-2">
-          <Phone className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <Phone className="mt-0.5 size-3.5 shrink-0 text-teal-600" />
           <span>{company.phone}</span>
         </li>
       ) : null}
       {company.address ? (
         <li className="flex items-start gap-2">
-          <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <MapPin className="mt-0.5 size-3.5 shrink-0 text-violet-600" />
           <span className="whitespace-pre-wrap">{company.address}</span>
         </li>
       ) : null}
@@ -163,14 +163,15 @@ export function CompanyList() {
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {companies.map((company) => {
+          {companies.map((company, index) => {
             const isFilter = selectedCompanyId === company.id;
+            const accents = ["indigo", "teal", "violet"] as const;
+            const accent = accents[index % accents.length];
             return (
               <DashboardCard
                 key={company.id}
-                className={
-                  isFilter ? "ring-2 ring-primary/40 ring-offset-2 ring-offset-background" : ""
-                }
+                accent={accent}
+                className={isFilter ? "ring-2 ring-cyan-400/80 ring-offset-2" : ""}
               >
                 <Card className="border-0 bg-transparent shadow-none">
                   <CardHeader className="pb-2">
