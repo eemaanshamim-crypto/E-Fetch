@@ -30,7 +30,7 @@ export function DashboardHomeHeader({
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-[#F8FAFC]/95 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:gap-5">
           <div className="flex min-w-0 shrink-0 items-center gap-3 lg:w-[220px]">
-            <EFetchLogoMark size={40} />
+            <EFetchLogoMark size={40} halo />
             <div className="min-w-0">
               <p className="type-label">E-Fetch</p>
               <h1 className="type-page-title truncate">Overview</h1>
