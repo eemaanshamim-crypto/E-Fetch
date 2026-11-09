@@ -1,10 +1,26 @@
 import type { WidgetConfig } from "./types";
 
+/** Set synchronously from bootstrap while the loader script is still executing. */
+let capturedLoaderScript: HTMLScriptElement | null = null;
+
+export function captureLoaderScript(): void {
+  if (capturedLoaderScript) return;
+  const current = document.currentScript;
+  if (current instanceof HTMLScriptElement) {
+    capturedLoaderScript = current;
+    return;
+  }
+  capturedLoaderScript = document.querySelector(
+    'script[data-chatbot-id][src*="efetch-widget"]',
+  );
+}
+
 function readScriptConfig(): WidgetConfig | null {
-  const el =
-    document.currentScript ??
-    document.querySelector("script[data-chatbot-id]");
-  const script = el instanceof HTMLScriptElement ? el : null;
+  const script =
+    capturedLoaderScript ??
+    (document.currentScript instanceof HTMLScriptElement
+      ? document.currentScript
+      : document.querySelector("script[data-chatbot-id]"));
 
   if (!script) return null;
 

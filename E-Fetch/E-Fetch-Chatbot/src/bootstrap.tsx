@@ -1,7 +1,9 @@
 import { createRoot } from "react-dom/client";
-import { getWidgetConfig } from "./config";
+import { captureLoaderScript, getWidgetConfig } from "./config";
 import { WidgetApp } from "./components/WidgetApp";
 import { WIDGET_CSS } from "./styles/widgetStyles";
+
+captureLoaderScript();
 
 const HOST_ID = "efetch-widget-host";
 

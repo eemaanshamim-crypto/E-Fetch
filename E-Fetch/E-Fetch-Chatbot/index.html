@@ -6,8 +6,12 @@
     <title>E-Fetch widget dev</title>
   </head>
   <body>
-    <p style="font-family: system-ui; padding: 1rem">
-      Local widget playground. Set <code>?chatbotId=UUID</code> in the URL.
+    <p style="font-family: system-ui; padding: 1rem; max-width: 36rem">
+      Local widget playground (not embed-test.html). Add your bot id to the
+      URL, e.g.
+      <code>?chatbotId=409196d1-0935-410b-a58d-9612549b749f</code> — without it
+      chat requests will fail. For a real embed test, use
+      <code>demo/embed-test.html</code> served on another port.
     </p>
     <script type="module" src="/src/dev-playground.tsx"></script>
   </body>
