@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Filter, Pencil } from "lucide-react";
+import { Copy, Filter, Mail, MapPin, Pencil, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 import { CreateCompanyDialog } from "@/components/companies/create-company-dialog";
@@ -26,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
 import { useCompanyFilter } from "@/context/company-filter-context";
 import { updateCompany } from "@/lib/api/companies";
 import { ApiError } from "@/lib/api-client";
@@ -43,11 +44,59 @@ function formatDate(iso: string) {
   }
 }
 
+function optionalField(value: string): string | null {
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function hasContact(company: Company) {
+  return Boolean(company.phone || company.email || company.address);
+}
+
+function CompanyContactBlock({ company }: { company: Company }) {
+  if (!hasContact(company)) {
+    return (
+      <p className="text-xs text-slate-500 italic">No contact info on file</p>
+    );
+  }
+
+  return (
+    <ul className="space-y-1.5 text-xs text-slate-600">
+      {company.email ? (
+        <li className="flex items-start gap-2">
+          <Mail className="mt-0.5 size-3.5 shrink-0 text-indigo-500" />
+          <a
+            href={`mailto:${company.email}`}
+            className="font-medium text-indigo-600 hover:text-cyan-600 hover:underline"
+          >
+            {company.email}
+          </a>
+        </li>
+      ) : null}
+      {company.phone ? (
+        <li className="flex items-start gap-2">
+          <Phone className="mt-0.5 size-3.5 shrink-0 text-teal-600" />
+          <span>{company.phone}</span>
+        </li>
+      ) : null}
+      {company.address ? (
+        <li className="flex items-start gap-2">
+          <MapPin className="mt-0.5 size-3.5 shrink-0 text-violet-600" />
+          <span className="whitespace-pre-wrap">{company.address}</span>
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
 export function CompanyList() {
   const { companies, loading, error, refetch } = useCompanies();
   const { selectedCompanyId, setSelectedCompanyId } = useCompanyFilter();
   const [editing, setEditing] = useState<Company | null>(null);
   const [editName, setEditName] = useState("");
+  const [editPhone, setEditPhone] = useState("");
+  const [editEmail, setEditEmail] = useState("");
+  const [editAddress, setEditAddress] = useState("");
   const [saving, setSaving] = useState(false);
 
   const copyId = async (id: string) => {
@@ -58,6 +107,9 @@ export function CompanyList() {
   const openEdit = (company: Company) => {
     setEditing(company);
     setEditName(company.name);
+    setEditPhone(company.phone ?? "");
+    setEditEmail(company.email ?? "");
+    setEditAddress(company.address ?? "");
   };
 
   const saveEdit = async () => {
@@ -69,7 +121,12 @@ export function CompanyList() {
     }
     setSaving(true);
     try {
-      await updateCompany(editing.id, { name: trimmed });
+      await updateCompany(editing.id, {
+        name: trimmed,
+        phone: optionalField(editPhone),
+        email: optionalField(editEmail),
+        address: optionalField(editAddress),
+      });
       toast.success("Company updated");
       setEditing(null);
       void refetch();
@@ -116,50 +173,53 @@ export function CompanyList() {
                 accent={accent}
                 className={isFilter ? "ring-2 ring-cyan-400/80 ring-offset-2" : ""}
               >
-              <Card className="border-0 bg-transparent shadow-none">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-base text-slate-900">{company.name}</CardTitle>
-                  <CardDescription className="font-mono text-xs">
-                    {company.id}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3 text-sm">
-                  <p className="text-muted-foreground">
-                    Created {formatDate(company.created_at)}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => void copyId(company.id)}
-                    >
-                      <Copy className="size-3.5" />
-                      Copy ID
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => openEdit(company)}
-                    >
-                      <Pencil className="size-3.5" />
-                      Rename
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={isFilter ? "default" : "secondary"}
-                      onClick={() =>
-                        setSelectedCompanyId(isFilter ? null : company.id)
-                      }
-                    >
-                      <Filter className="size-3.5" />
-                      {isFilter ? "Clear filter" : "Filter chatbots"}
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                <Card className="border-0 bg-transparent shadow-none">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base text-slate-900">
+                      {company.name}
+                    </CardTitle>
+                    <CardDescription className="font-mono text-xs">
+                      {company.id}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm">
+                    <p className="text-muted-foreground">
+                      Created {formatDate(company.created_at)}
+                    </p>
+                    <CompanyContactBlock company={company} />
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => void copyId(company.id)}
+                      >
+                        <Copy className="size-3.5" />
+                        Copy ID
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => openEdit(company)}
+                      >
+                        <Pencil className="size-3.5" />
+                        Edit
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant={isFilter ? "default" : "secondary"}
+                        onClick={() =>
+                          setSelectedCompanyId(isFilter ? null : company.id)
+                        }
+                      >
+                        <Filter className="size-3.5" />
+                        {isFilter ? "Clear filter" : "Filter chatbots"}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
               </DashboardCard>
             );
           })}
@@ -167,17 +227,46 @@ export function CompanyList() {
       )}
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Rename company</DialogTitle>
+            <DialogTitle>Edit company</DialogTitle>
           </DialogHeader>
-          <div className="space-y-2">
-            <Label htmlFor="edit-company-name">Name</Label>
-            <Input
-              id="edit-company-name"
-              value={editName}
-              onChange={(e) => setEditName(e.target.value)}
-            />
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="edit-company-name">Name *</Label>
+              <Input
+                id="edit-company-name"
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-company-email">Email</Label>
+              <Input
+                id="edit-company-email"
+                type="email"
+                value={editEmail}
+                onChange={(e) => setEditEmail(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-company-phone">Phone</Label>
+              <Input
+                id="edit-company-phone"
+                type="tel"
+                value={editPhone}
+                onChange={(e) => setEditPhone(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-company-address">Address</Label>
+              <Textarea
+                id="edit-company-address"
+                rows={3}
+                value={editAddress}
+                onChange={(e) => setEditAddress(e.target.value)}
+              />
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>

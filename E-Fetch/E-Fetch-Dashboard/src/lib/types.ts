@@ -8,6 +8,9 @@ export type IngestStatus =
 export interface Company {
   id: string;
   name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -56,10 +59,16 @@ export interface HealthResponse {
 
 export interface CompanyCreate {
   name: string;
+  phone?: string | null;
+  email?: string | null;
+  address?: string | null;
 }
 
 export interface CompanyUpdate {
   name?: string;
+  phone?: string | null;
+  email?: string | null;
+  address?: string | null;
 }
 
 export interface ChatbotCreate {

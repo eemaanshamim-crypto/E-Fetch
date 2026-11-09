@@ -48,7 +48,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8742
 
 | Method | Path | Description |
 |--------|------|-------------|
-| POST | `/api/v1/companies` | Create company |
+| POST | `/api/v1/companies` | Create company (`name` required; optional `phone`, `email`, `address`) |
 | GET | `/api/v1/companies` | List companies |
 | GET/PATCH/DELETE | `/api/v1/companies/{company_id}` | Company CRUD |
 | POST | `/api/v1/companies/{company_id}/chatbots` | Create chatbot |
