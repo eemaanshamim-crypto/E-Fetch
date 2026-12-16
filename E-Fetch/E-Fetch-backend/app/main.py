@@ -17,6 +17,7 @@ async def lifespan(_app: FastAPI):
     chroma_path = Path(settings.chroma_persist_dir)
     chroma_path.mkdir(parents=True, exist_ok=True)
     logger.info("ChromaDB persist directory: %s", chroma_path.resolve())
+    logger.info("CORS allow_origins: %s", settings.cors_origins)
     yield
 
 

@@ -7,7 +7,7 @@
 #
 # Set these in the Render dashboard when prompted. Do not commit values:
 #   GROQ_API_KEY and/or OPENAI_API_KEY
-#   CORS_ORIGINS — comma-separated origins (dashboard and sites that embed the widget)
+#   CORS_ORIGINS — comma-separated browser origins (host only, no /E-Fetch path)
 
 services:
   - type: web
@@ -39,7 +39,7 @@ services:
       - key: OPENAI_CHAT_MODEL
         value: gpt-4o-mini
       - key: CORS_ORIGINS
-        sync: false
+        value: https://eemaanshamim-crypto.github.io,http://localhost:3000,http://127.0.0.1:3000
       - key: GROQ_API_KEY
         sync: false
       - key: OPENAI_API_KEY

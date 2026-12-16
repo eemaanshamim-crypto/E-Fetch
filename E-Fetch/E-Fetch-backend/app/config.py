@@ -1,4 +1,5 @@
 from typing import Annotated
+from urllib.parse import urlparse
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -30,11 +31,25 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    @staticmethod
+    def _normalize_cors_origin(origin: str) -> str:
+        """CORS Origin is scheme + host (+ port) only — no path (e.g. no /E-Fetch)."""
+        origin = origin.strip()
+        if not origin:
+            return origin
+        parsed = urlparse(origin)
+        if parsed.scheme and parsed.netloc:
+            return f"{parsed.scheme}://{parsed.netloc}"
+        return origin.rstrip("/")
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: str | list[str]) -> list[str]:
         if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            raw = [origin.strip() for origin in value.split(",") if origin.strip()]
+            return [cls._normalize_cors_origin(origin) for origin in raw]
+        if isinstance(value, list):
+            return [cls._normalize_cors_origin(str(origin)) for origin in value if str(origin).strip()]
         return value
 
 
