@@ -13,7 +13,9 @@ cp .env.example .env        # optional overrides
 alembic upgrade head
 ```
 
-First ingest may download Chroma’s default embedding model (ONNX); allow a minute on cold start.
+First ingest may download Chroma’s default embedding model (ONNX, ~80MB); allow a minute on cold start.
+
+`requirements.txt` pins `tokenizers<1.0` because Chroma’s default ONNX embeddings call `enable_truncation` (removed in `tokenizers` 1.0). Without this pin, ingest fails during Chroma `upsert` on fresh Render builds.
 
 ## Run
 
