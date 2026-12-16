@@ -8,7 +8,13 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./efetch.db"
     api_v1_prefix: str = "/api/v1"
-    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
+    cors_origins: Annotated[list[str], NoDecode] = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "https://eemaanshamim-crypto.github.io",
+    ]
+    # Optional regex; defaults to GitHub Pages dashboard origin if env unset.
+    cors_origin_regex: str | None = None
 
     chroma_persist_dir: str = "./chroma_data"
     embedding_provider: str = "chromadb"
@@ -50,6 +56,18 @@ class Settings(BaseSettings):
             return [cls._normalize_cors_origin(origin) for origin in raw]
         if isinstance(value, list):
             return [cls._normalize_cors_origin(str(origin)) for origin in value if str(origin).strip()]
+        return value
+
+    @field_validator("cors_origin_regex", mode="before")
+    @classmethod
+    def parse_cors_origin_regex(cls, value: str | None) -> str | None:
+        if value is None:
+            return r"https://eemaanshamim-crypto\.github\.io"
+        if isinstance(value, str):
+            stripped = value.strip()
+            if stripped.lower() in {"", "none", "false", "0"}:
+                return None
+            return stripped
         return value
 
 

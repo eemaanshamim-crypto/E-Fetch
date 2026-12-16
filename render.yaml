@@ -40,6 +40,9 @@ services:
         value: gpt-4o-mini
       - key: CORS_ORIGINS
         value: https://eemaanshamim-crypto.github.io,http://localhost:3000,http://127.0.0.1:3000
+      # Matches dashboard on GitHub Pages even if CORS_ORIGINS was only localhost.
+      - key: CORS_ORIGIN_REGEX
+        value: https://eemaanshamim-crypto\.github\.io
       - key: GROQ_API_KEY
         sync: false
       - key: OPENAI_API_KEY
