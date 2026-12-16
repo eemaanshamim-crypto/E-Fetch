@@ -18,6 +18,31 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## GitHub Pages (static export)
+
+The dashboard builds as a static site (`output: "export"`) for the monorepo project site:
+
+**https://eemaanshamim-crypto.github.io/E-Fetch/**
+
+1. In the GitHub repo, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+2. Add **Settings → Secrets and variables → Actions → Variables**:
+   - `NEXT_PUBLIC_API_BASE_URL` — Render API prefix, e.g. `https://YOUR-SERVICE.onrender.com/api/v1`
+   - `NEXT_PUBLIC_API_ORIGIN` — Render host, e.g. `https://YOUR-SERVICE.onrender.com`
+   - `NEXT_PUBLIC_WIDGET_SCRIPT_URL` — e.g. `https://YOUR-SERVICE.onrender.com/static/efetch-widget.js`
+3. On Render, add `https://eemaanshamim-crypto.github.io` to backend `CORS_ORIGINS`.
+4. Pushes to `main` that touch `E-Fetch/E-Fetch-Dashboard/**` run [`.github/workflows/deploy-pages.yml`](../../.github/workflows/deploy-pages.yml).
+
+Local static export smoke test (same paths as CI):
+
+```bash
+export NEXT_PUBLIC_BASE_PATH=/E-Fetch
+export NEXT_PUBLIC_API_BASE_URL=https://YOUR-SERVICE.onrender.com/api/v1
+export NEXT_PUBLIC_API_ORIGIN=https://YOUR-SERVICE.onrender.com
+export NEXT_PUBLIC_WIDGET_SCRIPT_URL=https://YOUR-SERVICE.onrender.com/static/efetch-widget.js
+npm run build
+npx serve out
+```
+
 ### Brand assets
 
 | File | Purpose |

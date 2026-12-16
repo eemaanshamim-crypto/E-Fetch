@@ -1,13 +1,14 @@
 import Image from "next/image";
 
+import efetchLogo from "@/assets/efetch-logo.png";
 import { cn } from "@/lib/utils";
 
 /**
  * Official circular mascot mark.
  * Source: `src/assets/logo.png` → `public/logo.png` (also mirrored as `efetch-logo.png`, `src/app/icon.png`).
+ * Bundled imports keep correct URLs under GitHub Pages `basePath`.
  */
-export const EFETCH_LOGO_SRC = "/efetch-logo.png";
-export const EFETCH_SIDEBAR_LOGO_SRC = "/logo.png";
+export const EFETCH_LOGO_SRC = efetchLogo.src;
 
 export function EFetchLogoMark({
   className,
@@ -33,7 +34,7 @@ export function EFetchLogoMark({
       style={isDefault ? undefined : { width: size, height: size }}
     >
       <Image
-        src={EFETCH_LOGO_SRC}
+        src={efetchLogo}
         alt="E-Fetch"
         width={1024}
         height={1024}
@@ -63,7 +64,7 @@ export function EFetchLogoSubtle({
       style={{ width, height: width }}
     >
       <Image
-        src={EFETCH_LOGO_SRC}
+        src={efetchLogo}
         alt=""
         width={1024}
         height={1024}
