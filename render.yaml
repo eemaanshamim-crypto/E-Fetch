@@ -1,0 +1,46 @@
+# Render Blueprint for the E-Fetch API (free web service).
+# Render auto-discovers this file at the repository root.
+# rootDir is relative to the Git repository root. Build and start run there.
+#
+# Free web services have no persistent disk. SQLite and ChromaDB under /tmp
+# are wiped on deploy, restart, and spin-down. Do not add a disk (paid).
+#
+# Set these in the Render dashboard when prompted. Do not commit values:
+#   GROQ_API_KEY and/or OPENAI_API_KEY
+#   CORS_ORIGINS — comma-separated origins (dashboard and sites that embed the widget)
+
+services:
+  - type: web
+    name: efetch-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: E-Fetch/E-Fetch-backend
+    buildCommand: pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
+    startCommand: bash scripts/render_start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DATABASE_URL
+        value: sqlite:////tmp/efetch.db
+      - key: CHROMA_PERSIST_DIR
+        value: /tmp/chroma_data
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: LLM_PROVIDER
+        value: groq
+      - key: EMBEDDING_PROVIDER
+        value: chromadb
+      - key: GROQ_CHAT_MODEL
+        value: openai/gpt-oss-20b
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

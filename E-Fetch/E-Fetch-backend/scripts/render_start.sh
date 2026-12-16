@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Render web service entrypoint: migrate DB, then bind to $PORT.
+# Render web service entrypoint.
+# Free-tier disk is ephemeral, so migrations recreate the SQLite schema
+# on each fresh instance before the API listens.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
 echo "Running Alembic migrations..."
 alembic upgrade head

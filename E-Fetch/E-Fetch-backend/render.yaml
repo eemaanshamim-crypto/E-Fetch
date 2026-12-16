@@ -1,8 +1,6 @@
-# Render Blueprint — E-Fetch API (free tier, ephemeral disk)
-# Connect this repo and set "Root Directory" to E-Fetch/E-Fetch-backend if not using Blueprint from monorepo root.
-#
-# Secrets (set in Render Dashboard, never commit):
-#   GROQ_API_KEY and/or OPENAI_API_KEY, plus CORS_ORIGINS for your dashboard origin.
+# Same Blueprint as the repository-root render.yaml.
+# Use this path only if you point Render at E-Fetch/E-Fetch-backend/render.yaml.
+# rootDir stays relative to the Git repository root.
 
 services:
   - type: web
@@ -10,7 +8,8 @@ services:
     runtime: python
     plan: free
     region: oregon
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    rootDir: E-Fetch/E-Fetch-backend
+    buildCommand: pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
     startCommand: bash scripts/render_start.sh
     healthCheckPath: /health
     envVars:
@@ -18,7 +17,6 @@ services:
         value: "3.12.3"
       - key: PYTHONUNBUFFERED
         value: "1"
-      # Ephemeral filesystem on free tier — data resets on deploy/restart/sleep.
       - key: DATABASE_URL
         value: sqlite:////tmp/efetch.db
       - key: CHROMA_PERSIST_DIR
@@ -29,17 +27,13 @@ services:
         value: groq
       - key: EMBEDDING_PROVIDER
         value: chromadb
+      - key: GROQ_CHAT_MODEL
+        value: openai/gpt-oss-20b
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
       - key: CORS_ORIGINS
         sync: false
       - key: GROQ_API_KEY
         sync: false
-      - key: GROQ_CHAT_MODEL
-        value: openai/gpt-oss-20b
       - key: OPENAI_API_KEY
         sync: false
-      - key: OPENAI_CHAT_MODEL
-        value: gpt-4o-mini
-      - key: CHAT_FALLBACK_ON_WEAK_RAG
-        value: "true"
-      - key: CRAWL_MAX_PAGES
-        value: "20"
