@@ -1,0 +1,82 @@
+# Build E-Fetch Dashboard (Next.js static export) and publish to GitHub Pages.
+# Project site URL: https://eemaanshamim-crypto.github.io/E-Fetch/
+#
+# Repository Settings → Secrets and variables → Actions → Variables (recommended):
+#   NEXT_PUBLIC_API_BASE_URL   e.g. https://your-service.onrender.com/api/v1
+#   NEXT_PUBLIC_API_ORIGIN     e.g. https://your-service.onrender.com
+#   NEXT_PUBLIC_WIDGET_SCRIPT_URL e.g. https://your-service.onrender.com/static/efetch-widget.js
+#
+# Also enable: Settings → Pages → Source: GitHub Actions
+# Add https://eemaanshamim-crypto.github.io to backend CORS_ORIGINS on Render.
+
+name: Deploy Dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "E-Fetch/E-Fetch-Dashboard/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: E-Fetch/E-Fetch-Dashboard
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: E-Fetch/E-Fetch-Dashboard/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify API environment
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+        run: |
+          if [ -z "${NEXT_PUBLIC_API_BASE_URL}" ]; then
+            echo "::error::Set repository variable NEXT_PUBLIC_API_BASE_URL (Render API /api/v1 URL)."
+            exit 1
+          fi
+
+      - name: Build static export
+        env:
+          NEXT_PUBLIC_BASE_PATH: /E-Fetch
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+          NEXT_PUBLIC_API_ORIGIN: ${{ vars.NEXT_PUBLIC_API_ORIGIN }}
+          NEXT_PUBLIC_WIDGET_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_WIDGET_SCRIPT_URL }}
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: E-Fetch/E-Fetch-Dashboard/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
